@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ব্লগ | Sohoj Shikkha Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14; --bg-soft:#111219; --surface:#1B1C26; --surface-2:#20222E; --border:#2B2D3C;
+    --text:#F1F1F6; --muted:#9596AC; --gold:#F5B83D; --gold-dim:#5C471C;
+    --teal:#2FD9B5; --teal-dim:#164A40; --coral:#E8604C; --coral-dim:#4A231D;
+    --radius:16px; --radius-sm:10px; --maxw:1160px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Hind Siliguri', sans-serif; line-height:1.7;}
+  h1,h2,h3,h4,.display{font-family:'Baloo Da 2',sans-serif; font-weight:700;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#1a1300;}
+  a:focus-visible, button:focus-visible, textarea:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+  .muted{color:var(--muted);}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---- Reading progress bar ---- */
+  .progress-rail{position:fixed; top:0; left:0; right:0; height:3px; background:var(--border); z-index:200;}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--coral)); transition:width .1s linear;}
+
+  header{position:sticky; top:3px; z-index:100; background:rgba(13,14,20,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--maxw); margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo Da 2'; font-weight:700; font-size:1.1rem;}
+  .logo-mark{width:34px; height:34px; border-radius:9px; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; color:#1a1300; font-weight:800; flex-shrink:0; font-size:0.9rem;}
+  .breadcrumb{font-size:0.85rem; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+  .breadcrumb a:hover{color:var(--gold);}
+  .breadcrumb span{color:var(--text);}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; border:1px solid transparent; transition:transform .18s ease;}
+  .btn-primary{background:var(--gold); color:#1a1300;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{background:var(--surface); border-color:var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+  .btn-sm{padding:8px 16px; font-size:0.82rem;}
+
+  /* ---- Post hero ---- */
+  .post-hero{padding:36px 0 0;}
+  .cat-chip{font-family:'JetBrains Mono'; font-size:0.75rem; padding:5px 13px; border-radius:999px; background:var(--gold-dim); color:var(--gold); border:1px solid rgba(245,184,61,0.3); display:inline-block; margin-bottom:16px;}
+  .post-hero h1{font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.35; margin-bottom:18px; max-width:820px;}
+
+  .meta-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:26px;}
+  .author-chip{display:flex; align-items:center; gap:10px;}
+  .avatar-sm{width:38px; height:38px; border-radius:50%; background:linear-gradient(145deg, var(--coral), #7a2e22); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; color:#fff; flex-shrink:0; font-size:0.85rem;}
+  .author-chip h5{font-size:0.9rem;}
+  .author-chip span{font-size:0.78rem; color:var(--muted);}
+  .meta-sep{color:var(--border);}
+  .meta-item{font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:6px;}
+
+  .cover-banner{
+    height:280px; border-radius:var(--radius); margin-bottom:36px; display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo Da 2'; font-size:2.5rem; color:rgba(255,255,255,0.9); position:relative; overflow:hidden;
+  }
+  @media (max-width:700px){ .cover-banner{height:180px; font-size:1.6rem;} }
+
+  /* ---- Layout ---- */
+  .post-layout{display:grid; grid-template-columns:1fr 300px; gap:44px; padding-bottom:60px; align-items:start;}
+  @media (max-width:960px){ .post-layout{grid-template-columns:1fr;} }
+
+  /* ---- Article prose ---- */
+  .prose{max-width:720px;}
+  .prose h3{font-size:1.25rem; margin:30px 0 14px;}
+  .prose h3:first-child{margin-top:0;}
+  .prose p{color:#D8D9E2; margin-bottom:16px; font-size:1.02rem;}
+  .prose ul, .prose ol{margin:0 0 16px 22px; color:#D8D9E2;}
+  .prose li{margin-bottom:8px; font-size:1.02rem;}
+  .prose blockquote{
+    border-left:3px solid var(--gold); background:var(--surface); padding:16px 20px; border-radius:0 10px 10px 0;
+    margin:22px 0; font-style:italic; color:var(--text); font-size:1.02rem;
+  }
+  .prose strong{color:var(--gold); font-weight:700;}
+
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:30px; padding-top:24px; border-top:1px solid var(--border);}
+  .tag-pill{font-family:'JetBrains Mono'; font-size:0.75rem; padding:5px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--muted);}
+
+  .share-row{display:flex; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap;}
+  .share-row span{font-size:0.85rem; color:var(--muted);}
+  .share-btn{width:36px; height:36px; border-radius:9px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .2s ease;}
+  .share-btn:hover{border-color:var(--gold);}
+
+  /* ---- Sidebar ---- */
+  .side-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:20px; margin-bottom:20px; position:sticky; top:90px;}
+  .side-card:last-child{position:static;}
+  .author-card-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .avatar-lg{width:56px; height:56px; border-radius:50%; background:linear-gradient(145deg, var(--coral), #7a2e22); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; font-size:1.2rem; color:#fff; flex-shrink:0;}
+  .author-card-head h4{font-size:1rem; margin-bottom:2px;}
+  .author-card-head span{font-size:0.78rem; color:var(--muted);}
+  .side-card p.bio{font-size:0.87rem; color:var(--muted);}
+
+  .side-card h4.side-title{font-size:0.98rem; margin-bottom:16px;}
+  .related-item{display:flex; gap:12px; align-items:center; margin-bottom:14px;}
+  .related-item:last-child{margin-bottom:0;}
+  .related-thumb{width:52px; height:52px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; font-size:0.7rem; color:#fff;}
+  .related-item h5{font-size:0.85rem; margin-bottom:3px; line-height:1.4;}
+  .related-item span{font-size:0.75rem; color:var(--muted);}
+
+  .newsletter-box{text-align:center;}
+  .newsletter-box p{font-size:0.85rem; color:var(--muted); margin-bottom:14px;}
+  .newsletter-box input{width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.87rem; margin-bottom:10px;}
+
+  /* ---- Comments ---- */
+  .comments-section{max-width:720px; margin-top:10px; padding-top:10px;}
+  .comments-section h3{font-size:1.1rem; margin-bottom:18px;}
+  .comment-input-row{display:flex; gap:10px; margin-bottom:24px; align-items:flex-start;}
+  .comment-input-row textarea{flex:1; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.9rem; resize:vertical; min-height:60px;}
+  .comment-input-row textarea:focus{outline:none; border-color:var(--gold);}
+  .comment-item{display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--border);}
+  .comment-item:last-child{border-bottom:none;}
+  .comment-item b{font-size:0.9rem;}
+  .comment-item .t{font-size:0.74rem; color:var(--muted); margin-left:8px;}
+  .comment-item p{font-size:0.9rem; color:var(--muted); margin-top:4px;}
+
+  /* ---- Related posts grid (bottom) ---- */
+  .more-posts{padding:20px 0 70px;}
+  .more-posts h3{font-size:1.2rem; margin-bottom:22px;}
+  .blog-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  @media (max-width:700px){ .blog-grid{grid-template-columns:1fr;} }
+  .blog-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:transform .2s ease, border-color .2s ease;}
+  .blog-card:hover{transform:translateY(-5px); border-color:var(--gold);}
+  .blog-cover{height:130px; display:flex; align-items:flex-end; padding:14px;}
+  .blog-cat{font-family:'JetBrains Mono'; font-size:0.7rem; padding:3px 10px; border-radius:999px; font-weight:700;}
+  .blog-body{padding:18px; display:flex; flex-direction:column; gap:8px;}
+  .blog-body h4{font-size:1rem; line-height:1.4;}
+  .blog-body p{color:var(--muted); font-size:0.85rem;}
+  .blog-meta{font-size:0.76rem; color:var(--muted); display:flex; justify-content:space-between; margin-top:6px;}
+
+  footer{border-top:1px solid var(--border); padding:26px 0; text-align:center; color:var(--muted); font-size:0.85rem;}
+</style>
+</head>
+<body>
+
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><span class="logo-mark">সহ</span> Sohoj Shikkha</a>
+    <div class="breadcrumb">
+      <a href="index.html">হোম</a> / <a href="index.html#blog">ব্লগ</a> / <span id="crumbTitle">লেখা</span>
+    </div>
+    <a href="dashboard.html" class="btn btn-primary btn-sm">ড্যাশবোর্ড</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="post-hero">
+    <span class="cat-chip" id="postCategory">পড়াশোনার টিপস</span>
+    <h1 id="postTitle">পোস্ট লোড হচ্ছে...</h1>
+
+    <div class="meta-row">
+      <div class="author-chip">
+        <div class="avatar-sm" id="authorAvatar">এ</div>
+        <div><h5 id="authorName">এডমিন টিম</h5><span id="postDate">০৩ জুলাই, ২০২৬</span></div>
+      </div>
+      <span class="meta-sep">•</span>
+      <span class="meta-item">⏱ <span id="readTime">৬</span> মিনিট পড়া</span>
+      <span class="meta-sep">•</span>
+      <span class="meta-item">👁️ <span id="viewCount">৪,২১০</span> বার পঠিত</span>
+    </div>
+
+    <div class="cover-banner" id="coverBanner"></div>
+  </section>
+
+  <div class="post-layout">
+    <div>
+      <article class="prose" id="postBody"></article>
+
+      <div class="tag-row" id="tagRow"></div>
+
+      <div class="share-row">
+        <span>শেয়ার করুন:</span>
+        <button class="share-btn" title="Facebook">📘</button>
+        <button class="share-btn" title="WhatsApp">🟢</button>
+        <button class="share-btn" title="লিংক কপি করুন" id="copyLinkBtn">🔗</button>
+      </div>
+
+      <section class="comments-section">
+        <h3>মন্তব্য (<span id="commentCount">৩</span>)</h3>
+        <div class="comment-input-row">
+          <textarea id="commentInput" placeholder="আপনার মন্তব্য লিখুন..."></textarea>
+          <button class="btn btn-primary" id="addCommentBtn">পোস্ট করুন</button>
+        </div>
+        <div id="commentsList"></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="side-card">
+        <div class="author-card-head">
+          <div class="avatar-lg" id="sidebarAuthorAvatar">এ</div>
+          <div><h4 id="sidebarAuthorName">এডমিন টিম</h4><span>সহজ শিক্ষা একাডেমি</span></div>
+        </div>
+        <p class="bio" id="authorBio">শিক্ষার্থীদের জন্য দরকারি টিপস ও গাইড নিয়মিত লিখে থাকে।</p>
+      </div>
+
+      <div class="side-card">
+        <h4 class="side-title">আরও পড়ুন</h4>
+        <div id="sidebarRelated"></div>
+      </div>
+
+      <div class="side-card newsletter-box">
+        <h4 class="side-title">আপডেট পান</h4>
+        <p>নতুন ব্লগ পোস্ট প্রকাশিত হলে ইমেইলে জানানো হবে।</p>
+        <input type="email" placeholder="আপনার ইমেইল">
+        <button class="btn btn-primary btn-sm" style="width:100%;">সাবস্ক্রাইব করুন</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="more-posts">
+    <h3>সাম্প্রতিক আরও লেখা</h3>
+    <div class="blog-grid" id="morePostsGrid"></div>
+  </section>
+
+</main>
+
+<footer>© ২০২৬ Sohoj Shikkha Academy</footer>
+
+<script>
+  const posts = {
+    1: {
+      title: "পরীক্ষার আগে রিভিশন করার ৭টি কার্যকর উপায়",
+      category: "পড়াশোনার টিপস",
+      catColor: "var(--gold-dim)", catText: "var(--gold)",
+      cover: "linear-gradient(135deg,#3a2f0f,#1a1a12)", coverLabel: "📘",
+      author: "এডমিন টিম", authorInit: "এ",
+      authorBio: "সহজ শিক্ষা একাডেমির কন্টেন্ট টিম শিক্ষার্থীদের জন্য পড়াশোনার কৌশল ও গাইড নিয়মিত লিখে থাকে।",
+      date: "০৩ জুলাই, ২০২৬", readTime: 6, views: "৪,২১০",
+      tags: ["রিভিশন", "পরীক্ষার প্রস্তুতি", "SSC", "HSC"],
+      body: `
+        <p>পরীক্ষার দিন যত এগিয়ে আসে, রিভিশনের চাপও তত বাড়তে থাকে। অনেক শিক্ষার্থীই শেষ মুহূর্তে এসে বুঝতে পারেন না কোথা থেকে শুরু করবেন। অথচ সঠিক পদ্ধতিতে রিভিশন করলে কম সময়েও অনেক বেশি মনে রাখা সম্ভব। নিচে এমন ৭টি কার্যকর উপায় নিয়ে আলোচনা করা হলো, যা বাস্তবে হাজারো শিক্ষার্থীর জন্য কাজ করেছে।</p>
+
+        <h3>১. সময়সূচি করে রিভিশন করুন</h3>
+        <p>প্রতিটি বিষয়ের জন্য একটা নির্দিষ্ট সময় বরাদ্দ করুন। যে বিষয়গুলো তুলনামূলক কঠিন মনে হয়, সেগুলোকে বেশি সময় দিন। একটা সাধারণ সাপ্তাহিক রুটিন তৈরি করে সেটা অনুসরণ করলে বিশৃঙ্খলা এড়ানো যায়।</p>
+
+        <h3>২. সংক্ষিপ্ত নোট তৈরি করুন</h3>
+        <p>পুরো বই আবার পড়ার সময় সাধারণত থাকে না। তাই আগে থেকেই প্রতিটি অধ্যায়ের মূল পয়েন্টগুলো ছোট করে লিখে রাখুন। পরীক্ষার আগের দিনগুলোতে এই সংক্ষিপ্ত নোটগুলোই সবচেয়ে বেশি কাজে আসে।</p>
+
+        <h3>৩. প্র্যাকটিস প্রশ্ন সমাধান করুন</h3>
+        <p>শুধু পড়ে গেলে মনে থাকার সম্ভাবনা কম। বিগত বছরের প্রশ্ন বা মডেল টেস্ট সমাধান করলে আসল পরীক্ষার ধরন সম্পর্কে ধারণা পাওয়া যায় এবং নিজের দুর্বলতাগুলোও চিহ্নিত করা যায়।</p>
+
+        <blockquote>"যা শিখেছি তা প্রয়োগ না করলে তা দীর্ঘদিন মনে থাকে না — প্র্যাকটিসই আসল শেখা।"</blockquote>
+
+        <h3>৪. পোমোডোরো টেকনিক ব্যবহার করুন</h3>
+        <p>টানা কয়েক ঘণ্টা পড়ার চেয়ে ২৫ মিনিট পড়ে ৫ মিনিট বিরতি নেওয়ার এই পদ্ধতি অনেক বেশি কার্যকর। এতে মনোযোগ ধরে রাখা সহজ হয় এবং ক্লান্তিও কম আসে।</p>
+
+        <h3>৫. গ্রুপ স্টাডি করুন, তবে সীমিত সময়ে</h3>
+        <p>বন্ধুদের সাথে আলোচনা করলে একে অপরের ভুল ধরিয়ে দেওয়া যায় এবং কঠিন বিষয়গুলো সহজে বোঝা যায়। তবে খেয়াল রাখতে হবে গ্রুপ স্টাডি যেন আড্ডায় রূপ না নেয়।</p>
+
+        <ul>
+          <li>প্রতি সেশনে একটা নির্দিষ্ট টপিক ঠিক করে আলোচনা করুন</li>
+          <li>একজন সদস্যকে প্রশ্ন করার দায়িত্ব দিন</li>
+          <li>সময়সীমা বেঁধে দিন, যেমন ১ ঘণ্টা</li>
+        </ul>
+
+        <h3>৬. পর্যাপ্ত ঘুম নিশ্চিত করুন</h3>
+        <p>রাত জেগে পড়াশোনা করলে স্মৃতিশক্তি বরং দুর্বল হয়ে যায়। মস্তিষ্ক ঘুমের সময়েই দিনের শেখা তথ্যগুলো সংরক্ষণ করে, তাই পরীক্ষার আগের রাতগুলোতে অন্তত ৬-৭ ঘণ্টা ঘুম জরুরি।</p>
+
+        <h3>৭. পরীক্ষার আগের রাতে নতুন কিছু শুরু করবেন না</h3>
+        <p>শেষ রাতে নতুন টপিক পড়া শুরু করলে বিভ্রান্তি বাড়ে। বরং যা আগে থেকেই পড়া আছে, সেগুলোই হালকাভাবে চোখ বুলিয়ে নিন এবং মানসিকভাবে প্রস্তুত থাকুন।</p>
+
+        <p>সবশেষে বলা যায়, রিভিশন মানে শুধু বেশি পড়া নয়, বরং সঠিক পদ্ধতিতে কম সময়ে বেশি মনে রাখা। এই ৭টি কৌশল নিয়মিত অনুসরণ করলে পরীক্ষার হলে আত্মবিশ্বাস অনেক বেড়ে যাবে।</p>
+      `
+    },
+    2: {
+      title: "স্কুল জীবনেই কেন প্রোগ্রামিং শেখা উচিত",
+      category: "ক্যারিয়ার",
+      catColor: "var(--teal-dim)", catText: "var(--teal)",
+      cover: "linear-gradient(135deg,#123028,#0d1414)", coverLabel: "💻",
+      author: "তানভীর আহমেদ", authorInit: "তা",
+      authorBio: "সিনিয়র শিক্ষক ও ওয়েব ডেভেলপমেন্ট কোর্সের ইনস্ট্রাক্টর, ১২ বছরের বেশি সময় ধরে শিক্ষার্থীদের পড়াচ্ছেন।",
+      date: "২৯ জুন, ২০২৬", readTime: 5, views: "৩,৭৫০",
+      tags: ["প্রোগ্রামিং", "ক্যারিয়ার", "ওয়েব ডেভেলপমেন্ট"],
+      body: `
+        <p>এক দশক আগেও প্রোগ্রামিং শেখাকে অনেকেই "বাড়তি বিষয়" মনে করতেন। কিন্তু বর্তমান বিশ্বে প্রযুক্তি এতটাই দৈনন্দিন জীবনের অংশ হয়ে গেছে যে, স্কুল জীবন থেকেই প্রোগ্রামিং শেখা এখন প্রায় অপরিহার্য হয়ে দাঁড়িয়েছে। এই লেখায় আলোচনা করা হলো কেন এবং কীভাবে এটা শুরু করা যায়।</p>
+
+        <h3>সমস্যা সমাধানের দক্ষতা বাড়ে</h3>
+        <p>প্রোগ্রামিং মূলত যুক্তি দিয়ে সমস্যা ভাঙার একটা প্রক্রিয়া। কোনো একটা প্রোগ্রাম লিখতে গেলে প্রথমে সমস্যাটাকে ছোট ছোট ধাপে ভাগ করতে হয়। এই অভ্যাস গণিত ও বিজ্ঞানের সমস্যা সমাধানেও সরাসরি কাজে লাগে।</p>
+
+        <h3>ভবিষ্যতের ক্যারিয়ারে বাড়তি সুবিধা</h3>
+        <p>বর্তমানে প্রায় প্রতিটি খাতেই — চিকিৎসা, ব্যবসা, কৃষি, এমনকি শিল্পকলাতেও — প্রযুক্তির ব্যবহার বাড়ছে। প্রোগ্রামিং জানা থাকলে যেকোনো ক্ষেত্রে কাজ করার সময় প্রযুক্তিগত সমস্যাগুলো সহজে বোঝা ও সমাধান করা যায়, যা ক্যারিয়ারে বাড়তি সুবিধা এনে দেয়।</p>
+
+        <blockquote>"প্রোগ্রামিং শুধু চাকরির জন্য নয়, বরং চিন্তা করার একটা নতুন উপায় শেখায়।"</blockquote>
+
+        <h3>সৃজনশীলতার বিকাশ</h3>
+        <p>একটা ওয়েবসাইট, গেম বা অ্যাপ তৈরি করার প্রক্রিয়ায় শিক্ষার্থীরা নিজের কল্পনাকে বাস্তবে রূপ দিতে শেখে। এই সৃজনশীল অভিজ্ঞতা আত্মবিশ্বাস বাড়ানোর পাশাপাশি নতুন কিছু তৈরি করার আনন্দও দেয়।</p>
+
+        <h3>আন্তর্জাতিক সুযোগ</h3>
+        <p>প্রোগ্রামিং একটা এমন দক্ষতা যা ভৌগোলিক সীমানা মানে না। ছোটবেলা থেকে চর্চা শুরু করলে ভবিষ্যতে ফ্রিল্যান্সিং, রিমোট জব বা আন্তর্জাতিক প্রতিযোগিতায় অংশ নেওয়ার পথ অনেক সহজ হয়ে যায়।</p>
+
+        <h3>কীভাবে শুরু করবেন</h3>
+        <ul>
+          <li>HTML ও CSS দিয়ে সাধারণ ওয়েবপেজ বানানো দিয়ে শুরু করুন</li>
+          <li>এরপর JavaScript বা Python-এর বেসিক শিখুন</li>
+          <li>ছোট ছোট প্রজেক্ট তৈরি করুন — যেমন ক্যালকুলেটর বা টু-ডু লিস্ট</li>
+          <li>নিয়মিত অনুশীলন করুন, একদিনে সব শেখার চেষ্টা না করাই ভালো</li>
+        </ul>
+
+        <p>স্কুল জীবনে প্রোগ্রামিং শেখা মানে শুধু একটা নতুন বিষয় শেখা নয় — এটা ভবিষ্যতের জন্য একটা শক্তিশালী ভিত্তি তৈরি করা। যত দ্রুত শুরু করা যায়, ততই ভালো।</p>
+      `
+    },
+    3: {
+      title: "GPA-5 পাওয়া শিক্ষার্থীর পড়াশোনার রুটিন",
+      category: "সফলতার গল্প",
+      catColor: "var(--coral-dim)", catText: "var(--coral)",
+      cover: "linear-gradient(135deg,#361c17,#160c0a)", coverLabel: "🏆",
+      author: "এডমিন টিম", authorInit: "এ",
+      authorBio: "সহজ শিক্ষা একাডেমির কন্টেন্ট টিম শিক্ষার্থীদের সফলতার গল্প ও অভিজ্ঞতা তুলে ধরে।",
+      date: "২৪ জুন, ২০২৬", readTime: 4, views: "৫,৯০০",
+      tags: ["সফলতার গল্প", "GPA-5", "রুটিন"],
+      body: `
+        <p>প্রতি বছরই এমন অনেক শিক্ষার্থী থাকে যারা সীমিত সময়ের মধ্যেও দারুণ ফলাফল করে। তাদের মধ্যে একজন সম্প্রতি SSC পরীক্ষায় GPA-5 অর্জন করেছেন। তার পড়াশোনার রুটিন থেকে শেখার মতো কিছু বিষয় এই লেখায় তুলে ধরা হলো।</p>
+
+        <h3>সকালের রুটিন</h3>
+        <p>দিনের শুরুতে মন সবচেয়ে সতেজ থাকে। তাই সকালের সময়টা তিনি সবচেয়ে কঠিন বিষয়গুলোর জন্য বরাদ্দ রাখতেন — বিশেষ করে গণিত ও উচ্চতর গণিত। প্রতিদিন সকাল ৬টায় উঠে প্রায় দুই ঘণ্টা পড়াশোনা করতেন, স্কুলে যাওয়ার আগেই।</p>
+
+        <h3>দুপুর ও বিকালের সময়</h3>
+        <p>স্কুল থেকে ফিরে কিছুটা বিশ্রাম নিয়ে বিকালে হালকা বিষয়গুলো — যেমন বাংলা বা ইংরেজি — নিয়ে কাজ করতেন। এই সময়টায় তিনি মূলত রিডিং ও লেখার অনুশীলন করতেন।</p>
+
+        <h3>রাতের রিভিশন</h3>
+        <p>রাতের খাবারের পর প্রায় দেড় থেকে দুই ঘণ্টা দিনের পড়া বিষয়গুলো রিভিশন দিতেন। এই সময়টাতে নতুন কিছু না পড়ে শুধু আগের পড়া জিনিসগুলোই ঝালিয়ে নেওয়া হতো।</p>
+
+        <blockquote>"প্রতিদিন অল্প অল্প করে পড়াই আমার সবচেয়ে বড় কৌশল ছিল — এক রাতে সব শেষ করার চেষ্টা কখনো করিনি।"</blockquote>
+
+        <h3>মূল কৌশল যা কাজ করেছে</h3>
+        <ul>
+          <li>প্রতিদিন একই সময়ে পড়াশোনা শুরু করা, যাতে অভ্যাস তৈরি হয়</li>
+          <li>প্রতি সপ্তাহে একটা করে মডেল টেস্ট দেওয়া</li>
+          <li>ভুল উত্তরগুলো আলাদা খাতায় টুকে রাখা এবং পরে আবার দেখা</li>
+          <li>মোবাইল ব্যবহারের জন্য নির্দিষ্ট সময় বেঁধে রাখা</li>
+        </ul>
+
+        <h3>চ্যালেঞ্জ ও সমাধান</h3>
+        <p>শুরুর দিকে দীর্ঘ সময় মনোযোগ ধরে রাখতে সমস্যা হতো। এই সমস্যা সমাধানে তিনি পড়ার সময়কে ছোট ছোট ভাগে ভাগ করে নিতেন এবং প্রতিটি ভাগ শেষে ছোট বিরতি নিতেন। ধীরে ধীরে এটাই তার জন্য সবচেয়ে কার্যকর পদ্ধতি হয়ে ওঠে।</p>
+
+        <p>তার এই অভিজ্ঞতা থেকে সবচেয়ে বড় শিক্ষা হলো — নিয়মিততাই সাফল্যের মূল চাবিকাঠি। প্রতিদিন একটু একটু করে ধারাবাহিকভাবে পড়াশোনা করলে বড় লক্ষ্যও অর্জন করা সম্ভব।</p>
+      `
+    }
+  };
+
+  const bn = (n) => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+  const params = new URLSearchParams(window.location.search);
+  const postId = params.get('post') || '1';
+  const post = posts[postId] || posts['1'];
+
+  document.title = post.title + " | Sohoj Shikkha Academy";
+  document.getElementById('crumbTitle').textContent = post.title.length > 30 ? post.title.slice(0,30) + '…' : post.title;
+  document.getElementById('postCategory').textContent = post.category;
+  document.getElementById('postCategory').style.background = post.catColor;
+  document.getElementById('postCategory').style.color = post.catText;
+  document.getElementById('postTitle').textContent = post.title;
+  document.getElementById('authorAvatar').textContent = post.authorInit;
+  document.getElementById('authorName').textContent = post.author;
+  document.getElementById('postDate').textContent = post.date;
+  document.getElementById('readTime').textContent = bn(post.readTime);
+  document.getElementById('viewCount').textContent = bn(post.views);
+  document.getElementById('coverBanner').style.background = post.cover;
+  document.getElementById('coverBanner').textContent = post.coverLabel;
+  document.getElementById('postBody').innerHTML = post.body;
+  document.getElementById('sidebarAuthorAvatar').textContent = post.authorInit;
+  document.getElementById('sidebarAuthorName').textContent = post.author;
+  document.getElementById('authorBio').textContent = post.authorBio;
+
+  document.getElementById('tagRow').innerHTML = post.tags.map(t => `<span class="tag-pill">#${t}</span>`).join('');
+
+  // ---- Related posts (sidebar + bottom grid), excluding current post ----
+  const otherIds = Object.keys(posts).filter(id => id !== String(postId));
+  const sidebarRelated = document.getElementById('sidebarRelated');
+  sidebarRelated.innerHTML = otherIds.map(id => {
+    const p = posts[id];
+    return `
+      <a href="blog-post.html?post=${id}" class="related-item" style="text-decoration:none; color:inherit;">
+        <div class="related-thumb" style="background:${p.cover};">${p.coverLabel}</div>
+        <div><h5>${p.title}</h5><span>${p.date}</span></div>
+      </a>
+    `;
+  }).join('');
+
+  const morePostsGrid = document.getElementById('morePostsGrid');
+  morePostsGrid.innerHTML = otherIds.map(id => {
+    const p = posts[id];
+    return `
+      <a href="blog-post.html?post=${id}" class="blog-card" style="text-decoration:none; color:inherit;">
+        <div class="blog-cover" style="background:${p.cover};"><span class="blog-cat" style="background:${p.catColor}; color:${p.catText};">${p.category}</span></div>
+        <div class="blog-body">
+          <h4>${p.title}</h4>
+          <div class="blog-meta"><span>${p.date}</span><span>${bn(p.readTime)} মিনিট পড়া</span></div>
+        </div>
+      </a>
+    `;
+  }).join('');
+
+  // ---- Reading progress bar ----
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  });
+
+  // ---- Copy link ----
+  document.getElementById('copyLinkBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    const btn = document.getElementById('copyLinkBtn');
+    const original = btn.textContent;
+    btn.textContent = '✅';
+    setTimeout(() => btn.textContent = original, 1500);
+  });
+
+  // ---- Comments (in-memory only, no persistent storage) ----
+  const seedComments = {
+    1: [
+      { name: "সাকিব হাসান", init: "সা", time: "২ দিন আগে", text: "পোমোডোরো টেকনিকটা সত্যিই কাজ করে, আমি নিজে ট্রাই করে দেখেছি!" },
+      { name: "নুসরাত জাহান", init: "নু", time: "১ দিন আগে", text: "সংক্ষিপ্ত নোট তৈরি করার পরামর্শটা খুব উপকারী ছিল, ধন্যবাদ।" },
+      { name: "আরিফুল ইসলাম", init: "আ", time: "১২ ঘণ্টা আগে", text: "শেষ রাতে নতুন কিছু না পড়ার পরামর্শটা মেনে চলার চেষ্টা করব।" },
+    ],
+    2: [
+      { name: "মিথিলা আক্তার", init: "মি", time: "৩ দিন আগে", text: "খুব অনুপ্রেরণামূলক লেখা, আজই HTML শেখা শুরু করলাম।" },
+      { name: "তানভীর ইসলাম", init: "তা", time: "১ দিন আগে", text: "প্রোগ্রামিং সত্যিই একটা ভিন্ন উপায়ে চিন্তা করতে শেখায়, একমত।" },
+      { name: "সাদিয়া ইসলাম", init: "সা", time: "৬ ঘণ্টা আগে", text: "কোথা থেকে শুরু করব বুঝতে পারছিলাম না, এই লেখাটা সাহায্য করলো।" },
+    ],
+    3: [
+      { name: "ফারহানা রহমান", init: "ফা", time: "৪ দিন আগে", text: "রুটিনটা দেখে অনুপ্রাণিত হলাম, নিজের জন্যও এমন একটা বানাবো।" },
+      { name: "রাফসান আহমেদ", init: "রা", time: "২ দিন আগে", text: "নিয়মিততাই যে আসল চাবিকাঠি, এটা মনে করিয়ে দেওয়ার জন্য ধন্যবাদ।" },
+      { name: "সাকিব হাসান", init: "সা", time: "৮ ঘণ্টা আগে", text: "ভুল প্রশ্নগুলো আলাদা খাতায় রাখার আইডিয়াটা দারুণ।" },
+    ]
+  };
+
+  let comments = [...(seedComments[postId] || seedComments['1'])];
+  const commentsList = document.getElementById('commentsList');
+  const commentCount = document.getElementById('commentCount');
+
+  function renderComments(){
+    commentCount.textContent = bn(comments.length);
+    commentsList.innerHTML = comments.map(c => `
+      <div class="comment-item">
+        <div class="avatar-sm">${c.init}</div>
+        <div><b>${c.name}</b><span class="t">${c.time}</span><p>${c.text}</p></div>
+      </div>
+    `).join('');
+  }
+  renderComments();
+
+  document.getElementById('addCommentBtn').addEventListener('click', () => {
+    const input = document.getElementById('commentInput');
+    const text = input.value.trim();
+    if(!text) return;
+    comments.unshift({ name: "আপনি", init: "আ", time: "এখনই", text });
+    input.value = '';
+    renderComments();
+  });
+</script>
+
+<style>
+  .support-fab-wrap{position:fixed; bottom:24px; right:24px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .support-fab{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(245,184,61,0.6);
+    position:relative; transition:transform .2s ease;
+  }
+  .support-fab:hover{transform:scale(1.06);}
+  .support-fab .fab-icon{font-size:1.5rem;}
+  .support-fab .fab-dot{
+    position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--coral);
+    border:2px solid var(--bg); animation:fabPulse 1.8s infinite;
+  }
+  .support-fab .fab-dot.hidden{display:none;}
+  @keyframes fabPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.25);}}
+
+  .support-panel{
+    width:300px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px;
+  }
+  .support-panel.open{display:flex; animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+
+  .support-panel-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .support-panel-head h4{font-family:'Baloo Da 2',sans-serif; font-size:1rem; margin-bottom:2px;}
+  .support-panel-head span{font-size:0.78rem; color:var(--muted);}
+  .support-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px;}
+  .support-close:hover{color:var(--text);}
+
+  .support-option{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface-2); text-decoration:none; color:var(--text); cursor:pointer; width:100%; text-align:left;
+    font-family:'Hind Siliguri', sans-serif; transition:border-color .2s ease, transform .15s ease;
+  }
+  .support-option:hover{transform:translateX(2px);}
+  .support-option.whatsapp:hover{border-color:#2FD9B5;}
+  .support-option.messenger:hover{border-color:#4a9eff;}
+  .support-option.livechat:hover{border-color:var(--gold);}
+  .support-ic{width:36px; height:36px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .support-option h5{font-size:0.9rem; margin-bottom:2px;}
+  .support-option span{font-size:0.76rem; color:var(--muted);}
+  .support-option .arrow{margin-left:auto; color:var(--muted); flex-shrink:0;}
+
+  .support-hours{font-size:0.76rem; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;}
+
+  /* Live chat window */
+  .livechat-window{
+    position:fixed; bottom:24px; right:24px; width:330px; max-width:calc(100vw - 32px); height:440px; max-height:70vh;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; z-index:520;
+    display:none; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.75);
+  }
+  .livechat-window.open{display:flex; animation:panelIn .25s ease;}
+  .livechat-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-soft); border-bottom:1px solid var(--border);}
+  .livechat-agent{display:flex; align-items:center; gap:10px;}
+  .agent-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; color:#1a1300; font-weight:700; font-size:0.85rem; flex-shrink:0;}
+  .livechat-agent h5{font-size:0.88rem;}
+  .livechat-agent span{font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:5px;}
+  .online-dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  #closeLiveChat{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem;}
+  #closeLiveChat:hover{color:var(--text);}
+
+  .livechat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:80%; padding:10px 13px; border-radius:12px; font-size:0.86rem; line-height:1.5;}
+  .chat-bubble.agent{background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:3px;}
+  .chat-bubble.user{background:var(--gold-dim); color:var(--text); align-self:flex-end; border-bottom-right-radius:3px;}
+  .typing-indicator{align-self:flex-start; display:flex; gap:4px; padding:12px 14px; background:var(--surface-2); border-radius:12px; border-bottom-left-radius:3px;}
+  .typing-indicator span{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:typingBounce 1.2s infinite;}
+  .typing-indicator span:nth-child(2){animation-delay:.2s;}
+  .typing-indicator span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-4px);}}
+
+  .livechat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .livechat-input-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hind Siliguri', sans-serif; font-size:0.86rem;
+  }
+  .livechat-input-row input:focus{outline:none; border-color:var(--gold);}
+  .livechat-input-row button{
+    width:38px; height:38px; border-radius:10px; background:var(--gold); border:none; color:#1a1300; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .support-panel{width:calc(100vw - 32px);}
+  }
+</style>
+
+<div class="support-fab-wrap" id="supportFabWrap">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-panel-head">
+      <div>
+        <h4>সাহায্য দরকার?</h4>
+        <span>সাধারণত কয়েক মিনিটেই উত্তর পাবেন</span>
+      </div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম%2C%20আমার%20একটি%20প্রশ্ন%20আছে" target="_blank" rel="noopener" class="support-option whatsapp">
+      <div class="support-ic">🟢</div>
+      <div><h5>WhatsApp-এ চ্যাট করুন</h5><span>সাধারণত ৫ মিনিটে রিপ্লাই</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://m.me/sohojshikkhaacademy" target="_blank" rel="noopener" class="support-option messenger">
+      <div class="support-ic">🔵</div>
+      <div><h5>Messenger-এ চ্যাট করুন</h5><span>ফেসবুক পেজে মেসেজ পাঠান</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <button type="button" class="support-option livechat" id="openLiveChat">
+      <div class="support-ic">💬</div>
+      <div><h5>সরাসরি লাইভ চ্যাট</h5><span>ওয়েবসাইটেই কথা বলুন</span></div>
+      <span class="arrow">→</span>
+    </button>
+    <div class="support-hours">🕐 সাপোর্ট সময়: প্রতিদিন সকাল ৯টা – রাত ১১টা</div>
+  </div>
+
+  <button type="button" class="support-fab" id="supportFab" aria-label="সাপোর্ট চ্যাট খুলুন">
+    <span class="fab-icon">💬</span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="livechat-window" id="livechatWindow">
+  <div class="livechat-head">
+    <div class="livechat-agent">
+      <div class="agent-avatar">স</div>
+      <div><h5>সাপোর্ট টিম</h5><span><span class="online-dot"></span> অনলাইন আছে</span></div>
+    </div>
+    <button id="closeLiveChat">✕</button>
+  </div>
+  <div class="livechat-body" id="livechatBody">
+    <div class="chat-bubble agent">আসসালামু আলাইকুম! সহজ শিক্ষা একাডেমিতে স্বাগতম। আপনাকে কীভাবে সাহায্য করতে পারি? 😊</div>
+  </div>
+  <div class="livechat-input-row">
+    <input type="text" id="livechatInput" placeholder="আপনার প্রশ্ন লিখুন...">
+    <button id="livechatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fab = document.getElementById('supportFab');
+  const panel = document.getElementById('supportPanel');
+  const closeBtn = document.getElementById('supportClose');
+  const fabDot = document.getElementById('fabDot');
+  const openLiveChatBtn = document.getElementById('openLiveChat');
+  const livechatWindow = document.getElementById('livechatWindow');
+  const closeLiveChatBtn = document.getElementById('closeLiveChat');
+  const livechatBody = document.getElementById('livechatBody');
+  const livechatInput = document.getElementById('livechatInput');
+  const livechatSend = document.getElementById('livechatSend');
+
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    fabDot.classList.add('hidden');
+    livechatWindow.classList.remove('open');
+  });
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  const canned = [
+    "ধন্যবাদ আপনার প্রশ্নের জন্য! আমাদের একজন সাপোর্ট প্রতিনিধি শীঘ্রই বিস্তারিত জানাবেন।",
+    "এই বিষয়ে আমাদের FAQ সেকশনে বিস্তারিত তথ্য আছে, তবে চাইলে আমি সরাসরি সাহায্য করতে পারি।",
+    "আপনার অ্যাকাউন্ট বা কোর্স সংক্রান্ত সমস্যার জন্য দয়া করে আপনার রেজিস্টার্ড ফোন নম্বরটি জানাবেন কি?",
+  ];
+  let cannedIndex = 0;
+
+  function addBubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + who;
+    div.textContent = text;
+    livechatBody.appendChild(div);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing-indicator';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    livechatBody.appendChild(t);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function sendMessage(){
+    const text = livechatInput.value.trim();
+    if(!text) return;
+    addBubble(text, 'user');
+    livechatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addBubble(canned[cannedIndex % canned.length], 'agent');
+      cannedIndex++;
+    }, 1300);
+  }
+
+  openLiveChatBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    livechatWindow.classList.add('open');
+  });
+  closeLiveChatBtn.addEventListener('click', () => livechatWindow.classList.remove('open'));
+  livechatSend.addEventListener('click', sendMessage);
+  livechatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
+})();
+</script>
+
+</body>
+</html>

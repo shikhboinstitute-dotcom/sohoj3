@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরীক্ষা চলছে | Sohoj Shikkha Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14; --bg-soft:#111219; --surface:#1B1C26; --surface-2:#20222E; --border:#2B2D3C;
+    --text:#F1F1F6; --muted:#9596AC; --gold:#F5B83D; --gold-dim:#5C471C;
+    --teal:#2FD9B5; --teal-dim:#164A40; --coral:#E8604C; --coral-dim:#4A231D;
+    --radius:16px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Hind Siliguri', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Baloo Da 2',sans-serif; font-weight:700;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#1a1300;}
+  button:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+  .muted{color:var(--muted);}
+  button{font-family:'Hind Siliguri'; cursor:pointer;}
+
+  /* ---- Top bar ---- */
+  .exam-topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px;
+    border-bottom:1px solid var(--border); background:var(--bg-soft); position:sticky; top:0; z-index:60; flex-wrap:wrap;
+  }
+  .exam-title{display:flex; flex-direction:column;}
+  .exam-title b{font-family:'Baloo Da 2'; font-size:1.02rem;}
+  .exam-title span{font-size:0.78rem; color:var(--muted);}
+  .timer-box{
+    display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono'; font-weight:700; font-size:1.1rem;
+    background:var(--teal-dim); color:var(--teal); padding:9px 18px; border-radius:10px; border:1px solid rgba(47,217,181,0.3);
+    transition:all .3s ease;
+  }
+  .timer-box.warn{background:var(--coral-dim); color:var(--coral); border-color:rgba(232,96,76,0.4); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.6;}}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.88rem; border:1px solid transparent; transition:transform .18s ease;}
+  .btn-primary{background:var(--gold); color:#1a1300;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{background:var(--surface); border-color:var(--border); color:var(--text);}
+  .btn-coral{background:var(--coral); color:#2a0d08;}
+
+  /* ---- Layout ---- */
+  .exam-layout{display:grid; grid-template-columns:1fr 300px; gap:0; align-items:start;}
+  @media (max-width:960px){ .exam-layout{grid-template-columns:1fr;} }
+
+  .q-col{padding:28px; max-width:760px; margin:0 auto; width:100%;}
+
+  .q-progress{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; font-size:0.85rem; color:var(--muted);}
+  .q-progress b{color:var(--gold);}
+
+  .q-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;}
+  .q-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; gap:12px;}
+  .q-num{font-family:'JetBrains Mono'; font-size:0.8rem; color:var(--muted);}
+  .q-mark-btn{
+    display:flex; align-items:center; gap:6px; background:none; border:1px solid var(--border); color:var(--muted);
+    padding:6px 12px; border-radius:999px; font-size:0.78rem; transition:all .2s ease;
+  }
+  .q-mark-btn.marked{background:var(--gold-dim); color:var(--gold); border-color:var(--gold);}
+
+  .q-text{font-size:1.12rem; margin-bottom:26px; line-height:1.6;}
+
+  .options{display:flex; flex-direction:column; gap:12px;}
+  .option{
+    display:flex; align-items:center; gap:14px; padding:14px 18px; border:1.5px solid var(--border); border-radius:12px;
+    cursor:pointer; transition:all .2s ease; background:var(--surface-2);
+  }
+  .option:hover{border-color:var(--teal);}
+  .option.selected{border-color:var(--gold); background:rgba(245,184,61,0.08);}
+  .opt-bubble{
+    width:32px; height:32px; border-radius:50%; border:1.8px solid var(--border); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono'; font-weight:600; font-size:0.9rem; color:var(--muted);
+    transition:all .2s ease;
+  }
+  .option.selected .opt-bubble{background:var(--gold); border-color:var(--gold); color:#1a1300;}
+  .opt-text{font-size:0.98rem;}
+
+  .q-nav-row{display:flex; justify-content:space-between; gap:12px; margin-top:26px;}
+  .clear-btn{background:none; border:none; color:var(--coral); font-size:0.85rem; text-decoration:underline; margin-top:14px; display:inline-block;}
+
+  /* ---- Palette sidebar ---- */
+  .palette-col{background:var(--bg-soft); border-left:1px solid var(--border); min-height:100vh; padding:24px 20px;}
+  .palette-col h4{font-size:0.98rem; margin-bottom:16px;}
+
+  .legend{display:flex; flex-direction:column; gap:8px; margin-bottom:22px; font-size:0.8rem;}
+  .legend .row{display:flex; align-items:center; gap:8px;}
+  .legend .sw{width:16px; height:16px; border-radius:5px; flex-shrink:0;}
+
+  .q-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:24px;}
+  .q-grid button{
+    aspect-ratio:1; border-radius:8px; border:1.5px solid var(--border); background:var(--surface);
+    color:var(--muted); font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:600; transition:all .2s ease;
+  }
+  .q-grid button.answered{background:var(--teal-dim); color:var(--teal); border-color:var(--teal);}
+  .q-grid button.marked{background:var(--coral-dim); color:var(--coral); border-color:var(--coral);}
+  .q-grid button.current{outline:2px solid var(--gold); outline-offset:2px;}
+
+  .submit-summary{font-size:0.82rem; color:var(--muted); margin-bottom:16px; display:flex; flex-direction:column; gap:6px;}
+  .submit-summary b{color:var(--text);}
+
+  /* ---- Modal ---- */
+  .modal-overlay{position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:300; display:none; align-items:center; justify-content:center; padding:20px;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;}
+  .modal-box h3{font-size:1.15rem; margin-bottom:14px;}
+  .modal-stats{display:flex; flex-direction:column; gap:10px; margin-bottom:22px; font-size:0.9rem;}
+  .modal-stats .row{display:flex; justify-content:space-between;}
+  .modal-actions{display:flex; gap:10px;}
+  .modal-actions .btn{flex:1;}
+
+  @media (max-width:960px){ .palette-col{border-left:none; border-top:1px solid var(--border); min-height:auto;} }
+</style>
+</head>
+<body>
+
+<div class="exam-topbar">
+  <div class="exam-title">
+    <b>পদার্থবিজ্ঞান — অধ্যায় ১-৩ মডেল টেস্ট</b>
+    <span>SSC · ১০টি প্রশ্ন · পূর্ণমান ১০</span>
+  </div>
+  <div class="timer-box" id="timerBox">⏱ <span id="timerText">১৫:০০</span></div>
+  <button class="btn btn-coral" id="submitTopBtn">পরীক্ষা জমা দিন</button>
+</div>
+
+<div class="exam-layout">
+
+  <div class="q-col">
+    <div class="q-progress"><span>প্রশ্ন <b id="qPos">১</b> / ১০</span><span id="answeredCount">উত্তর দেওয়া হয়েছে: ০/১০</span></div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num" id="qNumLabel">প্রশ্ন ০১</span>
+        <button class="q-mark-btn" id="markBtn">🚩 রিভিউর জন্য চিহ্নিত করুন</button>
+      </div>
+      <div class="q-text" id="qText">লোড হচ্ছে...</div>
+      <div class="options" id="optionsWrap"></div>
+      <button class="clear-btn" id="clearBtn">উত্তর মুছে ফেলুন</button>
+    </div>
+
+    <div class="q-nav-row">
+      <button class="btn btn-ghost" id="prevBtn">← আগের প্রশ্ন</button>
+      <button class="btn btn-primary" id="nextBtn">পরের প্রশ্ন →</button>
+    </div>
+  </div>
+
+  <div class="palette-col">
+    <h4>প্রশ্ন প্যানেল</h4>
+    <div class="legend">
+      <div class="row"><span class="sw" style="background:var(--teal-dim); border:1px solid var(--teal);"></span> উত্তর দেওয়া হয়েছে</div>
+      <div class="row"><span class="sw" style="background:var(--coral-dim); border:1px solid var(--coral);"></span> রিভিউর জন্য চিহ্নিত</div>
+      <div class="row"><span class="sw" style="background:var(--surface); border:1px solid var(--border);"></span> উত্তর দেওয়া হয়নি</div>
+    </div>
+    <div class="q-grid" id="qGrid"></div>
+
+    <div class="submit-summary">
+      <span>মোট প্রশ্ন: <b>১০</b></span>
+      <span id="sumAnswered">উত্তর দেওয়া: <b>০</b></span>
+      <span id="sumMarked">চিহ্নিত: <b>০</b></span>
+      <span id="sumUnanswered">উত্তর দেওয়া হয়নি: <b>১০</b></span>
+    </div>
+    <button class="btn btn-coral" style="width:100%;" id="submitSideBtn">পরীক্ষা জমা দিন</button>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <h3>পরীক্ষা জমা দিতে চান?</h3>
+    <div class="modal-stats">
+      <div class="row"><span class="muted">উত্তর দেওয়া হয়েছে</span><b id="mAnswered">০ / ১০</b></div>
+      <div class="row"><span class="muted">উত্তর দেওয়া হয়নি</span><b id="mUnanswered">১০</b></div>
+      <div class="row"><span class="muted">অতিবাহিত সময়</span><b id="mTime">০০:০০</b></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelSubmit">বাতিল করুন</button>
+      <button class="btn btn-primary" id="confirmSubmit">নিশ্চিত করে জমা দিন</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { text: "SI এককে বলের একক কোনটি?", options: ["নিউটন (N)", "জুল (J)", "ওয়াট (W)", "প্যাসকেল (Pa)"] },
+    { text: "ভরবেগের একক কোনটি?", options: ["kg·m/s", "kg·m/s²", "N·s²", "J·s"] },
+    { text: "নিউটনের কোন সূত্র জড়তার ধারণা দেয়?", options: ["প্রথম সূত্র", "দ্বিতীয় সূত্র", "তৃতীয় সূত্র", "সবগুলো"] },
+    { text: "ত্বরণের একক কোনটি?", options: ["m/s", "m/s²", "m", "s"] },
+    { text: "নিচের কোনটি ভেক্টর রাশি?", options: ["সময়", "বেগ", "দ্রব্যমান", "তাপমাত্রা"] },
+    { text: "পৃথিবীপৃষ্ঠে অভিকর্ষজ ত্বরণ (g)-এর মান প্রায় কত?", options: ["৯.৮ m/s²", "৩.৮ m/s²", "৬.৮ m/s²", "১.৮ m/s²"] },
+    { text: "ক্রিয়া-প্রতিক্রিয়া সম্পর্কিত সূত্রটি কোনটি?", options: ["প্রথম সূত্র", "দ্বিতীয় সূত্র", "তৃতীয় সূত্র", "কোনোটিই নয়"] },
+    { text: "সমবেগে চলমান বস্তুর ত্বরণ কত?", options: ["শূন্য", "ধ্রুবক (অশূন্য)", "ক্রমাগত পরিবর্তনশীল", "অসীম"] },
+    { text: "F = ma — এটি নিউটনের কোন সূত্র?", options: ["প্রথম সূত্র", "দ্বিতীয় সূত্র", "তৃতীয় সূত্র", "কোনোটিই নয়"] },
+    { text: "প্রজেক্টাইল গতিতে অনুভূমিক দিকের ত্বরণ কত?", options: ["g", "শূন্য", "2g", "g/2"] },
+  ];
+
+  const TOTAL = questions.length;
+  const answers = new Array(TOTAL).fill(-1);
+  const marked = new Array(TOTAL).fill(false);
+  let currentQ = 0;
+
+  const qText = document.getElementById('qText');
+  const qNumLabel = document.getElementById('qNumLabel');
+  const qPos = document.getElementById('qPos');
+  const optionsWrap = document.getElementById('optionsWrap');
+  const markBtn = document.getElementById('markBtn');
+  const qGrid = document.getElementById('qGrid');
+  const answeredCount = document.getElementById('answeredCount');
+
+  const bn = (n) => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const optLabels = ['ক','খ','গ','ঘ'];
+
+  function renderGrid(){
+    qGrid.innerHTML = '';
+    for(let i=0;i<TOTAL;i++){
+      const b = document.createElement('button');
+      b.textContent = bn(i+1);
+      if(answers[i] !== -1) b.classList.add('answered');
+      if(marked[i]) b.classList.add('marked');
+      if(i === currentQ) b.classList.add('current');
+      b.addEventListener('click', () => { currentQ = i; renderQuestion(); });
+      qGrid.appendChild(b);
+    }
+    const answeredN = answers.filter(a => a !== -1).length;
+    const markedN = marked.filter(Boolean).length;
+    answeredCount.textContent = `উত্তর দেওয়া হয়েছে: ${bn(answeredN)}/১০`;
+    document.getElementById('sumAnswered').innerHTML = `উত্তর দেওয়া: <b>${bn(answeredN)}</b>`;
+    document.getElementById('sumMarked').innerHTML = `চিহ্নিত: <b>${bn(markedN)}</b>`;
+    document.getElementById('sumUnanswered').innerHTML = `উত্তর দেওয়া হয়নি: <b>${bn(TOTAL - answeredN)}</b>`;
+  }
+
+  function renderQuestion(){
+    const q = questions[currentQ];
+    qNumLabel.textContent = `প্রশ্ন ${bn(String(currentQ+1).padStart(2,'0'))}`;
+    qPos.textContent = bn(currentQ+1);
+    qText.textContent = q.text;
+    markBtn.classList.toggle('marked', marked[currentQ]);
+
+    optionsWrap.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const div = document.createElement('div');
+      div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+      div.innerHTML = `<div class="opt-bubble">${optLabels[idx]}</div><div class="opt-text">${opt}</div>`;
+      div.addEventListener('click', () => {
+        answers[currentQ] = idx;
+        renderQuestion();
+        renderGrid();
+      });
+      optionsWrap.appendChild(div);
+    });
+
+    document.getElementById('prevBtn').disabled = currentQ === 0;
+    document.getElementById('nextBtn').textContent = currentQ === TOTAL-1 ? 'শেষ প্রশ্ন ✓' : 'পরের প্রশ্ন →';
+    renderGrid();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => { if(currentQ>0){ currentQ--; renderQuestion(); } });
+  document.getElementById('nextBtn').addEventListener('click', () => { if(currentQ<TOTAL-1){ currentQ++; renderQuestion(); } });
+  document.getElementById('clearBtn').addEventListener('click', () => { answers[currentQ] = -1; renderQuestion(); });
+  markBtn.addEventListener('click', () => { marked[currentQ] = !marked[currentQ]; renderQuestion(); });
+
+  renderQuestion();
+
+  // ---- Timer ----
+  let secondsLeft = 15 * 60;
+  const totalDuration = secondsLeft;
+  const timerText = document.getElementById('timerText');
+  const timerBox = document.getElementById('timerBox');
+
+  function fmtTime(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,'0');
+    const s = String(sec%60).padStart(2,'0');
+    return bn(`${m}:${s}`);
+  }
+
+  const timerInterval = setInterval(() => {
+    secondsLeft--;
+    if(secondsLeft <= 0){ secondsLeft = 0; clearInterval(timerInterval); doSubmit(); }
+    timerText.textContent = fmtTime(secondsLeft);
+    timerBox.classList.toggle('warn', secondsLeft <= 300);
+  }, 1000);
+
+  // ---- Submit flow ----
+  const modal = document.getElementById('confirmModal');
+  function openConfirm(){
+    const answeredN = answers.filter(a => a !== -1).length;
+    document.getElementById('mAnswered').textContent = `${bn(answeredN)} / ১০`;
+    document.getElementById('mUnanswered').textContent = bn(TOTAL - answeredN);
+    document.getElementById('mTime').textContent = fmtTime(totalDuration - secondsLeft);
+    modal.classList.add('show');
+  }
+  document.getElementById('submitTopBtn').addEventListener('click', openConfirm);
+  document.getElementById('submitSideBtn').addEventListener('click', openConfirm);
+  document.getElementById('cancelSubmit').addEventListener('click', () => modal.classList.remove('show'));
+  document.getElementById('confirmSubmit').addEventListener('click', doSubmit);
+
+  function doSubmit(){
+    clearInterval(timerInterval);
+    const timeTaken = totalDuration - secondsLeft;
+    const query = `ans=${answers.join(',')}&time=${timeTaken}`;
+    window.location.href = `exam-result.html?${query}`;
+  }
+</script>
+
+<style>
+  .support-fab-wrap{position:fixed; bottom:24px; right:24px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .support-fab{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(245,184,61,0.6);
+    position:relative; transition:transform .2s ease;
+  }
+  .support-fab:hover{transform:scale(1.06);}
+  .support-fab .fab-icon{font-size:1.5rem;}
+  .support-fab .fab-dot{
+    position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--coral);
+    border:2px solid var(--bg); animation:fabPulse 1.8s infinite;
+  }
+  .support-fab .fab-dot.hidden{display:none;}
+  @keyframes fabPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.25);}}
+
+  .support-panel{
+    width:300px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px;
+  }
+  .support-panel.open{display:flex; animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+
+  .support-panel-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .support-panel-head h4{font-family:'Baloo Da 2',sans-serif; font-size:1rem; margin-bottom:2px;}
+  .support-panel-head span{font-size:0.78rem; color:var(--muted);}
+  .support-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px;}
+  .support-close:hover{color:var(--text);}
+
+  .support-option{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface-2); text-decoration:none; color:var(--text); cursor:pointer; width:100%; text-align:left;
+    font-family:'Hind Siliguri', sans-serif; transition:border-color .2s ease, transform .15s ease;
+  }
+  .support-option:hover{transform:translateX(2px);}
+  .support-option.whatsapp:hover{border-color:#2FD9B5;}
+  .support-option.messenger:hover{border-color:#4a9eff;}
+  .support-option.livechat:hover{border-color:var(--gold);}
+  .support-ic{width:36px; height:36px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .support-option h5{font-size:0.9rem; margin-bottom:2px;}
+  .support-option span{font-size:0.76rem; color:var(--muted);}
+  .support-option .arrow{margin-left:auto; color:var(--muted); flex-shrink:0;}
+
+  .support-hours{font-size:0.76rem; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;}
+
+  /* Live chat window */
+  .livechat-window{
+    position:fixed; bottom:24px; right:24px; width:330px; max-width:calc(100vw - 32px); height:440px; max-height:70vh;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; z-index:520;
+    display:none; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.75);
+  }
+  .livechat-window.open{display:flex; animation:panelIn .25s ease;}
+  .livechat-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-soft); border-bottom:1px solid var(--border);}
+  .livechat-agent{display:flex; align-items:center; gap:10px;}
+  .agent-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; color:#1a1300; font-weight:700; font-size:0.85rem; flex-shrink:0;}
+  .livechat-agent h5{font-size:0.88rem;}
+  .livechat-agent span{font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:5px;}
+  .online-dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  #closeLiveChat{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem;}
+  #closeLiveChat:hover{color:var(--text);}
+
+  .livechat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:80%; padding:10px 13px; border-radius:12px; font-size:0.86rem; line-height:1.5;}
+  .chat-bubble.agent{background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:3px;}
+  .chat-bubble.user{background:var(--gold-dim); color:var(--text); align-self:flex-end; border-bottom-right-radius:3px;}
+  .typing-indicator{align-self:flex-start; display:flex; gap:4px; padding:12px 14px; background:var(--surface-2); border-radius:12px; border-bottom-left-radius:3px;}
+  .typing-indicator span{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:typingBounce 1.2s infinite;}
+  .typing-indicator span:nth-child(2){animation-delay:.2s;}
+  .typing-indicator span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-4px);}}
+
+  .livechat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .livechat-input-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hind Siliguri', sans-serif; font-size:0.86rem;
+  }
+  .livechat-input-row input:focus{outline:none; border-color:var(--gold);}
+  .livechat-input-row button{
+    width:38px; height:38px; border-radius:10px; background:var(--gold); border:none; color:#1a1300; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .support-panel{width:calc(100vw - 32px);}
+  }
+</style>
+
+<div class="support-fab-wrap" id="supportFabWrap">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-panel-head">
+      <div>
+        <h4>সাহায্য দরকার?</h4>
+        <span>সাধারণত কয়েক মিনিটেই উত্তর পাবেন</span>
+      </div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম%2C%20আমার%20একটি%20প্রশ্ন%20আছে" target="_blank" rel="noopener" class="support-option whatsapp">
+      <div class="support-ic">🟢</div>
+      <div><h5>WhatsApp-এ চ্যাট করুন</h5><span>সাধারণত ৫ মিনিটে রিপ্লাই</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://m.me/sohojshikkhaacademy" target="_blank" rel="noopener" class="support-option messenger">
+      <div class="support-ic">🔵</div>
+      <div><h5>Messenger-এ চ্যাট করুন</h5><span>ফেসবুক পেজে মেসেজ পাঠান</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <button type="button" class="support-option livechat" id="openLiveChat">
+      <div class="support-ic">💬</div>
+      <div><h5>সরাসরি লাইভ চ্যাট</h5><span>ওয়েবসাইটেই কথা বলুন</span></div>
+      <span class="arrow">→</span>
+    </button>
+    <div class="support-hours">🕐 সাপোর্ট সময়: প্রতিদিন সকাল ৯টা – রাত ১১টা</div>
+  </div>
+
+  <button type="button" class="support-fab" id="supportFab" aria-label="সাপোর্ট চ্যাট খুলুন">
+    <span class="fab-icon">💬</span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="livechat-window" id="livechatWindow">
+  <div class="livechat-head">
+    <div class="livechat-agent">
+      <div class="agent-avatar">স</div>
+      <div><h5>সাপোর্ট টিম</h5><span><span class="online-dot"></span> অনলাইন আছে</span></div>
+    </div>
+    <button id="closeLiveChat">✕</button>
+  </div>
+  <div class="livechat-body" id="livechatBody">
+    <div class="chat-bubble agent">আসসালামু আলাইকুম! সহজ শিক্ষা একাডেমিতে স্বাগতম। আপনাকে কীভাবে সাহায্য করতে পারি? 😊</div>
+  </div>
+  <div class="livechat-input-row">
+    <input type="text" id="livechatInput" placeholder="আপনার প্রশ্ন লিখুন...">
+    <button id="livechatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fab = document.getElementById('supportFab');
+  const panel = document.getElementById('supportPanel');
+  const closeBtn = document.getElementById('supportClose');
+  const fabDot = document.getElementById('fabDot');
+  const openLiveChatBtn = document.getElementById('openLiveChat');
+  const livechatWindow = document.getElementById('livechatWindow');
+  const closeLiveChatBtn = document.getElementById('closeLiveChat');
+  const livechatBody = document.getElementById('livechatBody');
+  const livechatInput = document.getElementById('livechatInput');
+  const livechatSend = document.getElementById('livechatSend');
+
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    fabDot.classList.add('hidden');
+    livechatWindow.classList.remove('open');
+  });
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  const canned = [
+    "ধন্যবাদ আপনার প্রশ্নের জন্য! আমাদের একজন সাপোর্ট প্রতিনিধি শীঘ্রই বিস্তারিত জানাবেন।",
+    "এই বিষয়ে আমাদের FAQ সেকশনে বিস্তারিত তথ্য আছে, তবে চাইলে আমি সরাসরি সাহায্য করতে পারি।",
+    "আপনার অ্যাকাউন্ট বা কোর্স সংক্রান্ত সমস্যার জন্য দয়া করে আপনার রেজিস্টার্ড ফোন নম্বরটি জানাবেন কি?",
+  ];
+  let cannedIndex = 0;
+
+  function addBubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + who;
+    div.textContent = text;
+    livechatBody.appendChild(div);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing-indicator';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    livechatBody.appendChild(t);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function sendMessage(){
+    const text = livechatInput.value.trim();
+    if(!text) return;
+    addBubble(text, 'user');
+    livechatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addBubble(canned[cannedIndex % canned.length], 'agent');
+      cannedIndex++;
+    }, 1300);
+  }
+
+  openLiveChatBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    livechatWindow.classList.add('open');
+  });
+  closeLiveChatBtn.addEventListener('click', () => livechatWindow.classList.remove('open'));
+  livechatSend.addEventListener('click', sendMessage);
+  livechatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
+})();
+</script>
+
+</body>
+</html>

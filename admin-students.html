@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষার্থী ম্যানেজমেন্ট | এডমিন প্যানেল</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14; --bg-soft:#111219; --surface:#1B1C26; --surface-2:#20222E; --border:#2B2D3C;
+    --text:#F1F1F6; --muted:#9596AC; --gold:#F5B83D; --gold-dim:#5C471C;
+    --teal:#2FD9B5; --teal-dim:#164A40; --coral:#E8604C; --coral-dim:#4A231D;
+    --radius:16px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Hind Siliguri', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Baloo Da 2',sans-serif; font-weight:700;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#1a1300;}
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+  .muted{color:var(--muted);}
+  button{font-family:'Hind Siliguri';}
+
+  .app-shell{display:flex; min-height:100vh;}
+  .sidebar{width:246px; background:var(--bg-soft); border-right:1px solid var(--border); padding:22px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; flex-shrink:0; transition:transform .3s ease;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo Da 2'; font-weight:700; font-size:1rem; padding:0 8px 20px; border-bottom:1px solid var(--border); margin-bottom:18px;}
+  .logo-mark{width:32px; height:32px; border-radius:8px; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; color:#1a1300; font-weight:800; flex-shrink:0; font-size:0.85rem;}
+  .logo .sub{color:var(--coral); font-size:0.62rem; font-weight:700; display:block; margin-top:-2px; letter-spacing:0.5px;}
+  .nav-group{margin-bottom:18px;}
+  .nav-group span.label{font-family:'JetBrains Mono'; font-size:0.66rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; padding:0 10px; display:block; margin-bottom:8px;}
+  .nav-item{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:9px; color:var(--muted); font-weight:500; font-size:0.88rem; margin-bottom:2px; transition:all .2s ease;}
+  .nav-item .ic{width:18px; text-align:center;}
+  .nav-item:hover{background:var(--surface); color:var(--text);}
+  .nav-item.active{background:rgba(245,184,61,0.1); color:var(--gold); font-weight:700;}
+  .sidebar-bottom{margin-top:auto; border-top:1px solid var(--border); padding-top:14px;}
+
+  .main{flex:1; min-width:0;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 28px; border-bottom:1px solid var(--border); background:rgba(13,14,20,0.7); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10;}
+  .topbar h2{font-size:1.1rem;}
+  .menu-toggle{display:none; background:none; border:none; color:var(--text); font-size:1.3rem; cursor:pointer;}
+  .avatar-chip{display:flex; align-items:center; gap:9px;}
+  .avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--coral), #7a2e22); display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; flex-shrink:0; font-size:0.85rem;}
+  .avatar-chip .name{font-size:0.85rem; font-weight:600;}
+  .avatar-chip .role{font-size:0.7rem; color:var(--muted);}
+  .content{padding:28px;}
+
+  .btn{display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:9px; font-weight:700; font-size:0.86rem; cursor:pointer; border:1px solid transparent; background:var(--gold); color:#1a1300; transition:transform .18s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-ghost{background:var(--surface); border-color:var(--border); color:var(--text);}
+  .btn-danger{background:var(--coral-dim); color:var(--coral); border-color:rgba(232,96,76,0.3);}
+  .btn-teal{background:var(--teal-dim); color:var(--teal); border-color:rgba(47,217,181,0.3);}
+  .btn-sm{padding:7px 14px; font-size:0.8rem;}
+  .icon-btn{width:32px; height:32px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; color:var(--muted); transition:all .2s ease;}
+  .icon-btn:hover{border-color:var(--gold); color:var(--gold);}
+  .icon-btn.danger:hover{border-color:var(--coral); color:var(--coral);}
+
+  .page-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:22px; flex-wrap:wrap; gap:14px;}
+  .page-head h1{font-size:1.35rem; margin-bottom:4px;}
+  .page-head p{color:var(--muted); font-size:0.88rem;}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:26px;}
+  @media (max-width:1000px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:18px;}
+  .stat-card b{font-family:'Baloo Da 2'; font-size:1.4rem; display:block; margin-bottom:2px;}
+  .stat-card span{font-size:0.8rem; color:var(--muted);}
+
+  .toolbar{display:flex; justify-content:space-between; gap:14px; margin-bottom:16px; flex-wrap:wrap; align-items:center;}
+  .toolbar-left{display:flex; gap:10px; flex-wrap:wrap; flex:1;}
+  .search-box{flex:1; max-width:280px; display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 14px;}
+  .search-box input{background:none; border:none; outline:none; color:var(--text); font-family:'Hind Siliguri'; width:100%; font-size:0.86rem;}
+  .filter-select{background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 14px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.86rem;}
+
+  .bulk-bar{
+    display:none; align-items:center; gap:12px; background:var(--gold-dim); border:1px solid rgba(245,184,61,0.35);
+    border-radius:9px; padding:10px 16px; margin-bottom:16px; font-size:0.86rem; color:var(--gold); flex-wrap:wrap;
+  }
+  .bulk-bar.show{display:flex;}
+  .bulk-bar .spacer{flex:1;}
+
+  .table-wrap{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;}
+  table{width:100%; border-collapse:collapse; font-size:0.86rem;}
+  th{text-align:left; color:var(--muted); font-weight:600; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.4px; padding:14px 16px; border-bottom:1px solid var(--border); background:var(--surface-2);}
+  td{padding:13px 16px; border-bottom:1px solid var(--border); vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(245,184,61,0.03);}
+  input[type=checkbox]{accent-color:var(--gold); width:16px; height:16px; cursor:pointer;}
+
+  .s-cell{display:flex; align-items:center; gap:11px;}
+  .s-avatar{width:36px; height:36px; border-radius:50%; background:linear-gradient(145deg, var(--teal), #0d7a63); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; font-size:0.85rem; color:#04231c; flex-shrink:0;}
+  .s-cell h5{font-size:0.87rem; margin-bottom:2px;}
+  .s-cell span{font-size:0.75rem; color:var(--muted);}
+
+  .progress-mini{display:flex; align-items:center; gap:8px; min-width:90px;}
+  .progress-track{flex:1; height:5px; background:var(--surface-2); border-radius:99px; overflow:hidden;}
+  .progress-track span{display:block; height:100%; background:linear-gradient(90deg, var(--gold), var(--teal));}
+  .progress-pct{font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--muted);}
+
+  .badge{font-family:'JetBrains Mono'; font-size:0.7rem; padding:3px 10px; border-radius:999px; display:inline-block;}
+  .badge.active{background:var(--teal-dim); color:var(--teal);}
+  .badge.suspended{background:var(--coral-dim); color:var(--coral);}
+  .action-cell{display:flex; gap:6px;}
+
+  .empty-state{text-align:center; padding:60px 20px; color:var(--muted);}
+  .empty-state .e-ic{font-size:2.2rem; margin-bottom:12px;}
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:300; display:none; align-items:flex-start; justify-content:center; padding:40px 20px; overflow-y:auto;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{width:100%; max-width:640px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+  .modal-box.wide{max-width:680px;}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--border);}
+  .modal-head h3{font-size:1.1rem;}
+  .modal-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.1rem;}
+  .modal-body{padding:24px; max-height:70vh; overflow-y:auto;}
+  .modal-foot{display:flex; justify-content:flex-end; gap:10px; padding:18px 24px; border-top:1px solid var(--border);}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:0.85rem; margin-bottom:7px; color:var(--muted); font-weight:500;}
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field input, .field select, .field textarea{width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.9rem;}
+  .field textarea{resize:vertical; min-height:80px;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold); outline:none;}
+
+  .profile-head{display:flex; gap:16px; align-items:center; margin-bottom:22px;}
+  .profile-avatar{width:64px; height:64px; border-radius:50%; background:linear-gradient(145deg, var(--teal), #0d7a63); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; font-size:1.3rem; color:#04231c; flex-shrink:0;}
+  .profile-head h3{font-size:1.1rem; margin-bottom:3px;}
+  .profile-head p{font-size:0.85rem; color:var(--muted);}
+  .profile-meta-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px;}
+  .profile-meta-grid .m{background:var(--surface-2); border-radius:9px; padding:12px; text-align:center;}
+  .profile-meta-grid .m b{font-family:'Baloo Da 2'; display:block; font-size:1.1rem;}
+  .profile-meta-grid .m span{font-size:0.75rem; color:var(--muted);}
+
+  .detail-section{margin-bottom:22px;}
+  .detail-section h4{font-size:0.95rem; margin-bottom:12px;}
+  .course-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);}
+  .course-row:last-child{border-bottom:none;}
+  .course-row-thumb{width:38px; height:38px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2'; font-size:0.65rem; color:#fff;}
+  .course-row-body{flex:1; min-width:0;}
+  .course-row-body h5{font-size:0.86rem; margin-bottom:5px;}
+
+  .exam-hist-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:0.85rem;}
+  .exam-hist-row:last-child{border-bottom:none;}
+  .exam-hist-row .score{font-family:'JetBrains Mono'; color:var(--gold); font-weight:600;}
+
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--surface-2); border:1px solid var(--teal); color:var(--text); padding:14px 22px; border-radius:12px; font-size:0.9rem; transition:all .3s ease; pointer-events:none; display:flex; align-items:center; gap:10px; z-index:400;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast .dot{width:8px; height:8px; border-radius:50%; background:var(--teal);}
+
+  @media (max-width:900px){
+    .sidebar{position:fixed; z-index:150; transform:translateX(-100%);}
+    .sidebar.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+    .content{padding:18px;}
+    .row-2, .profile-meta-grid{grid-template-columns:1fr;}
+    .table-wrap{overflow-x:auto;}
+    table{min-width:760px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="admin-dashboard.html" class="logo">
+      <span class="logo-mark">সহ</span>
+      <span>Sohoj Shikkha<span class="sub">এডমিন প্যানেল</span></span>
+    </a>
+    <div class="nav-group">
+      <span class="label">মেনু</span>
+      <a href="admin-dashboard.html" class="nav-item"><span class="ic">📊</span> ওভারভিউ</a>
+      <a href="admin-courses.html" class="nav-item"><span class="ic">📘</span> কোর্স ম্যানেজমেন্ট</a>
+      <a href="admin-videos.html" class="nav-item"><span class="ic">🎬</span> ভিডিও ম্যানেজমেন্ট</a>
+      <a href="admin-exams.html" class="nav-item"><span class="ic">📝</span> পরীক্ষা ম্যানেজমেন্ট</a>
+      <a href="admin-resources.html" class="nav-item"><span class="ic">📂</span> রিসোর্স ম্যানেজমেন্ট</a>
+      <a href="admin-blog.html" class="nav-item"><span class="ic">✍️</span> ব্লগ ম্যানেজমেন্ট</a>
+    </div>
+    <div class="nav-group">
+      <span class="label">অন্যান্য</span>
+      <a href="admin-students.html" class="nav-item active"><span class="ic">👥</span> শিক্ষার্থী</a>
+      <div class="nav-item"><span class="ic">💳</span> পেমেন্ট</div>
+      <a href="admin-settings.html" class="nav-item"><span class="ic">⚙️</span> সেটিংস</a>
+    </div>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span class="ic">🌐</span> সাইট দেখুন</a>
+      <a href="login.html" class="nav-item" style="color:var(--coral);"><span class="ic">↪</span> লগ আউট</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <h2>শিক্ষার্থী ম্যানেজমেন্ট</h2>
+      <div class="avatar-chip">
+        <div class="avatar">এ</div>
+        <div><div class="name">এডমিন</div><div class="role">সুপার এডমিন</div></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-head">
+        <div><h1>সব শিক্ষার্থী</h1><p>মোট <span id="studentCountLabel">৮</span> জন শিক্ষার্থী নিবন্ধিত আছে</p></div>
+        <button class="btn" id="addStudentBtn">+ শিক্ষার্থী যোগ করুন</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><b>৫০,৩২০</b><span>মোট শিক্ষার্থী</span></div>
+        <div class="stat-card"><b>৪৮,৯০০</b><span>সক্রিয়</span></div>
+        <div class="stat-card"><b>১,২০০</b><span>এই মাসে নতুন</span></div>
+        <div class="stat-card"><b>২২০</b><span>স্থগিত/নিষ্ক্রিয়</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">🔍<input type="text" id="searchInput" placeholder="নাম বা ফোন নম্বর দিয়ে খুঁজুন..."></div>
+          <select class="filter-select" id="filterClass">
+            <option value="all">সব শ্রেণি</option>
+            <option>ক্লাস ৬–৮</option><option>SSC (৯–১০)</option><option>HSC (১১–১২)</option><option>ভর্তি প্রার্থী</option>
+          </select>
+          <select class="filter-select" id="filterStatus">
+            <option value="all">সব স্ট্যাটাস</option>
+            <option value="active">সক্রিয়</option>
+            <option value="suspended">স্থগিত</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bulk-bar" id="bulkBar">
+        <span id="bulkCountText">০ জন নির্বাচিত</span>
+        <div class="spacer"></div>
+        <button class="btn btn-teal btn-sm" id="bulkMessageBtn">✉️ মেসেজ পাঠান</button>
+        <button class="btn btn-ghost btn-sm" id="bulkSuspendBtn">⏸ স্থগিত করুন</button>
+        <button class="btn btn-danger btn-sm" id="bulkDeleteBtn">🗑️ মুছে ফেলুন</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px;"><input type="checkbox" id="selectAll"></th>
+              <th>শিক্ষার্থী</th><th>শ্রেণি</th><th>এনরোলড কোর্স</th><th>গড় প্রোগ্রেস</th><th>যোগদান</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="e-ic">👥</div>
+          <p>কোনো শিক্ষার্থী পাওয়া যায়নি।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detailModal">
+  <div class="modal-box wide">
+    <div class="modal-head"><h3>শিক্ষার্থীর প্রোফাইল</h3><button class="modal-close" id="detailClose">✕</button></div>
+    <div class="modal-body">
+      <div class="profile-head">
+        <div class="profile-avatar" id="detailAvatar">রা</div>
+        <div><h3 id="detailName">রাফসান আহমেদ</h3><p id="detailMeta">০১৭১২৩৪৫৬৭৮ · HSC · ঢাকা কলেজ</p></div>
+      </div>
+      <div class="profile-meta-grid">
+        <div class="m"><b id="detailCourses">৬</b><span>এনরোলড কোর্স</span></div>
+        <div class="m"><b id="detailExams">২৩</b><span>দেওয়া পরীক্ষা</span></div>
+        <div class="m"><b id="detailAvg">৮২%</b><span>গড় স্কোর</span></div>
+      </div>
+
+      <div class="detail-section">
+        <h4>এনরোলড কোর্স</h4>
+        <div id="detailCourseList">
+          <div class="course-row">
+            <div class="course-row-thumb" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12);">পদ</div>
+            <div class="course-row-body"><h5>পদার্থবিজ্ঞান সম্পূর্ণ কোর্স</h5>
+              <div class="progress-mini"><div class="progress-track"><span style="width:67%;"></span></div><span class="progress-pct">৬৭%</span></div>
+            </div>
+          </div>
+          <div class="course-row">
+            <div class="course-row-thumb" style="background:linear-gradient(135deg,#123028,#12141a);">রস</div>
+            <div class="course-row-body"><h5>রসায়ন — অধ্যায়ভিত্তিক</h5>
+              <div class="progress-mini"><div class="progress-track"><span style="width:50%;"></span></div><span class="progress-pct">৫০%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>সাম্প্রতিক পরীক্ষার ফলাফল</h4>
+        <div>
+          <div class="exam-hist-row"><span>পদার্থবিজ্ঞান — অধ্যায় ১-৩ মডেল টেস্ট</span><span class="score">৮২%</span></div>
+          <div class="exam-hist-row"><span>রসায়ন — জৈব যৌগ মডেল টেস্ট</span><span class="score">৭৪%</span></div>
+          <div class="exam-hist-row"><span>উচ্চতর গণিত — ত্রিকোণমিতি টেস্ট</span><span class="score">৯০%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="detailMessageBtn">✉️ মেসেজ পাঠান</button>
+      <button class="btn btn-ghost" id="detailCloseBtn">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>শিক্ষার্থী যোগ করুন</h3><button class="modal-close" id="addModalClose">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>পূর্ণ নাম</label><input type="text" id="fName" placeholder="যেমনঃ রাফসান আহমেদ"></div>
+      <div class="row-2">
+        <div class="field"><label>ফোন নম্বর</label><input type="tel" id="fPhone" placeholder="০১৭XXXXXXXX"></div>
+        <div class="field">
+          <label>শ্রেণি</label>
+          <select id="fClass"><option>ক্লাস ৬–৮</option><option>SSC (৯–১০)</option><option>HSC (১১–১২)</option><option>ভর্তি প্রার্থী</option></select>
+        </div>
+      </div>
+      <div class="field"><label>প্রতিষ্ঠানের নাম</label><input type="text" id="fInstitution" placeholder="স্কুল/কলেজের নাম"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelAddBtn">বাতিল করুন</button>
+      <button class="btn" id="saveStudentBtn">যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="messageModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="messageModalTitle">মেসেজ পাঠান</h3><button class="modal-close" id="messageModalClose">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>পাঠানোর মাধ্যম</label><select id="fChannel"><option value="sms">SMS</option><option value="email">ইমেইল</option><option value="both">SMS ও ইমেইল উভয়ই</option></select></div>
+      <div class="field"><label>মেসেজ</label><textarea id="fMessage" placeholder="আপনার মেসেজ লিখুন..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelMessageBtn">বাতিল করুন</button>
+      <button class="btn" id="sendMessageBtn">পাঠান</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-body" style="text-align:center; padding-top:28px;">
+      <div style="font-size:2rem; margin-bottom:14px;" id="confirmIcon">⚠️</div>
+      <h3 style="margin-bottom:10px;" id="confirmTitle">নিশ্চিত করুন</h3>
+      <p class="muted" style="font-size:0.88rem;" id="confirmText">এই কাজটি সম্পন্ন করতে চান?</p>
+    </div>
+    <div class="modal-foot" style="justify-content:center;">
+      <button class="btn btn-ghost" id="cancelConfirmBtn">বাতিল করুন</button>
+      <button class="btn btn-danger" id="proceedConfirmBtn">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastText"></span></div>
+
+<script>
+  let students = [
+    { id:1, name:"রাফসান আহমেদ", phone:"০১৭১২৩৪৫৬৭৮", cls:"HSC (১১–১২)", institution:"ঢাকা কলেজ", courses:6, progress:67, joined:"১২ জানুয়ারি, ২০২৬", status:"active" },
+    { id:2, name:"ফারহানা রহমান", phone:"০১৮৯৮৭৬৫৪৩২", cls:"HSC (১১–১২)", institution:"ভিকারুননিসা নূন স্কুল", courses:4, progress:82, joined:"০৩ ফেব্রুয়ারি, ২০২৬", status:"active" },
+    { id:3, name:"সাকিব হাসান", phone:"০১৬১১২২৩৩৪৪", cls:"ভর্তি প্রার্থী", institution:"নটর ডেম কলেজ", courses:3, progress:45, joined:"১৮ মার্চ, ২০২৬", status:"active" },
+    { id:4, name:"মিথিলা আক্তার", phone:"০১৯২২৩৩৪৪৫৫", cls:"SSC (৯–১০)", institution:"হলিক্রস স্কুল", courses:5, progress:91, joined:"২৫ মার্চ, ২০২৬", status:"active" },
+    { id:5, name:"তানভীর ইসলাম", phone:"০১৫১২৩৪৫৬৭৮", cls:"ডেভেলপমেন্ট শিক্ষার্থী", institution:"—", courses:2, progress:30, joined:"০৯ এপ্রিল, ২০২৬", status:"suspended" },
+    { id:6, name:"নুসরাত জাহান", phone:"০১৭৭৭৮৮৯৯০০", cls:"ক্লাস ৬–৮", institution:"সেন্ট জোসেফ স্কুল", courses:2, progress:58, joined:"১৪ এপ্রিল, ২০২৬", status:"active" },
+    { id:7, name:"আরিফুল ইসলাম", phone:"০১৮৪৪৫৫৬৬৭৭", cls:"SSC (৯–১০)", institution:"রাজউক উত্তরা মডেল কলেজ", courses:4, progress:73, joined:"০২ মে, ২০২৬", status:"active" },
+    { id:8, name:"সাদিয়া ইসলাম", phone:"০১৯৮৮৮৯৯০০১", cls:"HSC (১১–১২)", institution:"ঢাকা সিটি কলেজ", courses:3, progress:20, joined:"২১ মে, ২০২৬", status:"suspended" },
+  ];
+  let nextId = 9;
+  let selectedIds = new Set();
+  let pendingConfirmAction = null;
+
+  const bn = (n) => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const tbody = document.getElementById('studentTableBody');
+  const emptyState = document.getElementById('emptyState');
+  const searchInput = document.getElementById('searchInput');
+  const filterClass = document.getElementById('filterClass');
+  const filterStatus = document.getElementById('filterStatus');
+  const bulkBar = document.getElementById('bulkBar');
+  const selectAll = document.getElementById('selectAll');
+
+  function initials(name){ return name.trim().split(' ')[0].slice(0,2); }
+
+  function renderTable(){
+    const q = searchInput.value.trim().toLowerCase();
+    const clsF = filterClass.value;
+    const statF = filterStatus.value;
+    const filtered = students.filter(s => {
+      const matchQ = s.name.toLowerCase().includes(q) || s.phone.includes(q);
+      const matchC = clsF === 'all' || s.cls === clsF;
+      const matchS = statF === 'all' || s.status === statF;
+      return matchQ && matchC && matchS;
+    });
+
+    document.getElementById('studentCountLabel').textContent = bn(students.length);
+
+    if(filtered.length === 0){ tbody.innerHTML = ''; emptyState.style.display = 'block'; return; }
+    emptyState.style.display = 'none';
+
+    tbody.innerHTML = filtered.map(s => `
+      <tr>
+        <td><input type="checkbox" class="row-check" data-id="${s.id}" ${selectedIds.has(s.id) ? 'checked' : ''}></td>
+        <td>
+          <div class="s-cell">
+            <div class="s-avatar">${initials(s.name)}</div>
+            <div><h5>${s.name}</h5><span>${s.phone}</span></div>
+          </div>
+        </td>
+        <td style="font-size:0.82rem;">${s.cls}</td>
+        <td class="mono">${bn(s.courses)}</td>
+        <td><div class="progress-mini"><div class="progress-track"><span style="width:${s.progress}%;"></span></div><span class="progress-pct">${bn(s.progress)}%</span></div></td>
+        <td style="font-size:0.78rem; color:var(--muted);">${s.joined}</td>
+        <td><span class="badge ${s.status}">${s.status === 'active' ? 'সক্রিয়' : 'স্থগিত'}</span></td>
+        <td>
+          <div class="action-cell">
+            <button class="icon-btn" title="প্রোফাইল দেখুন" onclick="openDetail(${s.id})">👁️</button>
+            <button class="icon-btn" title="${s.status === 'active' ? 'স্থগিত করুন' : 'সক্রিয় করুন'}" onclick="toggleSuspend(${s.id})">${s.status === 'active' ? '⏸' : '▶'}</button>
+            <button class="icon-btn danger" title="মুছে ফেলুন" onclick="askDelete(${s.id})">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    document.querySelectorAll('.row-check').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const id = parseInt(cb.dataset.id);
+        if(cb.checked) selectedIds.add(id); else selectedIds.delete(id);
+        updateBulkBar();
+      });
+    });
+  }
+  renderTable();
+
+  function updateBulkBar(){
+    const n = selectedIds.size;
+    bulkBar.classList.toggle('show', n > 0);
+    document.getElementById('bulkCountText').textContent = `${bn(n)} জন নির্বাচিত`;
+  }
+
+  selectAll.addEventListener('change', () => {
+    document.querySelectorAll('.row-check').forEach(cb => {
+      cb.checked = selectAll.checked;
+      const id = parseInt(cb.dataset.id);
+      if(selectAll.checked) selectedIds.add(id); else selectedIds.delete(id);
+    });
+    updateBulkBar();
+  });
+
+  searchInput.addEventListener('input', renderTable);
+  filterClass.addEventListener('change', renderTable);
+  filterStatus.addEventListener('change', renderTable);
+
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  const detailModal = document.getElementById('detailModal');
+  window.openDetail = function(id){
+    const s = students.find(x => x.id === id);
+    if(!s) return;
+    document.getElementById('detailAvatar').textContent = initials(s.name);
+    document.getElementById('detailName').textContent = s.name;
+    document.getElementById('detailMeta').textContent = `${s.phone} · ${s.cls} · ${s.institution}`;
+    document.getElementById('detailCourses').textContent = bn(s.courses);
+    document.getElementById('detailAvg').textContent = bn(s.progress) + '%';
+    detailModal.classList.add('show');
+  };
+  document.getElementById('detailClose').addEventListener('click', () => detailModal.classList.remove('show'));
+  document.getElementById('detailCloseBtn').addEventListener('click', () => detailModal.classList.remove('show'));
+  document.getElementById('detailMessageBtn').addEventListener('click', () => {
+    detailModal.classList.remove('show');
+    openMessageModal('এই শিক্ষার্থীকে মেসেজ পাঠান');
+  });
+
+  const addModal = document.getElementById('addModal');
+  document.getElementById('addStudentBtn').addEventListener('click', () => {
+    document.getElementById('fName').value = '';
+    document.getElementById('fPhone').value = '';
+    document.getElementById('fClass').selectedIndex = 0;
+    document.getElementById('fInstitution').value = '';
+    addModal.classList.add('show');
+  });
+  document.getElementById('addModalClose').addEventListener('click', () => addModal.classList.remove('show'));
+  document.getElementById('cancelAddBtn').addEventListener('click', () => addModal.classList.remove('show'));
+  document.getElementById('saveStudentBtn').addEventListener('click', () => {
+    const name = document.getElementById('fName').value.trim();
+    if(!name){ showToast('শিক্ষার্থীর নাম দিতে হবে'); return; }
+    const phone = document.getElementById('fPhone').value.trim() || '—';
+    const cls = document.getElementById('fClass').value;
+    const institution = document.getElementById('fInstitution').value.trim() || '—';
+    students.unshift({ id: nextId++, name, phone, cls, institution, courses:0, progress:0, joined:"আজ", status:"active" });
+    addModal.classList.remove('show');
+    renderTable();
+    showToast('নতুন শিক্ষার্থী যোগ করা হয়েছে');
+  });
+
+  const messageModal = document.getElementById('messageModal');
+  function openMessageModal(title){
+    document.getElementById('messageModalTitle').textContent = title;
+    document.getElementById('fMessage').value = '';
+    messageModal.classList.add('show');
+  }
+  document.getElementById('bulkMessageBtn').addEventListener('click', () => openMessageModal(`${selectedIds.size} জন শিক্ষার্থীকে মেসেজ পাঠান`));
+  document.getElementById('messageModalClose').addEventListener('click', () => messageModal.classList.remove('show'));
+  document.getElementById('cancelMessageBtn').addEventListener('click', () => messageModal.classList.remove('show'));
+  document.getElementById('sendMessageBtn').addEventListener('click', () => {
+    const msg = document.getElementById('fMessage').value.trim();
+    if(!msg){ showToast('মেসেজ লিখতে হবে'); return; }
+    messageModal.classList.remove('show');
+    showToast('মেসেজ পাঠানো হয়েছে');
+  });
+
+  const confirmModal = document.getElementById('confirmModal');
+  function openConfirm(title, text, action){
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmText').textContent = text;
+    pendingConfirmAction = action;
+    confirmModal.classList.add('show');
+  }
+  document.getElementById('cancelConfirmBtn').addEventListener('click', () => confirmModal.classList.remove('show'));
+  document.getElementById('proceedConfirmBtn').addEventListener('click', () => {
+    if(pendingConfirmAction) pendingConfirmAction();
+    confirmModal.classList.remove('show');
+  });
+
+  window.toggleSuspend = function(id){
+    const s = students.find(x => x.id === id);
+    if(!s) return;
+    const willSuspend = s.status === 'active';
+    openConfirm(
+      willSuspend ? 'শিক্ষার্থীকে স্থগিত করবেন?' : 'শিক্ষার্থীকে সক্রিয় করবেন?',
+      willSuspend ? 'স্থগিত করা হলে এই শিক্ষার্থী আর লগইন করতে পারবে না।' : 'সক্রিয় করা হলে শিক্ষার্থী আবার লগইন করতে পারবে।',
+      () => {
+        s.status = willSuspend ? 'suspended' : 'active';
+        renderTable();
+        showToast(willSuspend ? 'শিক্ষার্থীকে স্থগিত করা হয়েছে' : 'শিক্ষার্থীকে সক্রিয় করা হয়েছে');
+      }
+    );
+  };
+
+  window.askDelete = function(id){
+    openConfirm('শিক্ষার্থী মুছে ফেলবেন?', 'এই কাজটি আর ফিরিয়ে নেওয়া যাবে না।', () => {
+      students = students.filter(s => s.id !== id);
+      selectedIds.delete(id);
+      renderTable();
+      updateBulkBar();
+      showToast('শিক্ষার্থী মুছে ফেলা হয়েছে');
+    });
+  };
+
+  document.getElementById('bulkSuspendBtn').addEventListener('click', () => {
+    openConfirm('নির্বাচিতদের স্থগিত করবেন?', `${bn(selectedIds.size)} জন শিক্ষার্থীকে স্থগিত করা হবে।`, () => {
+      students.forEach(s => { if(selectedIds.has(s.id)) s.status = 'suspended'; });
+      selectedIds.clear();
+      renderTable();
+      updateBulkBar();
+      showToast('নির্বাচিত শিক্ষার্থীদের স্থগিত করা হয়েছে');
+    });
+  });
+
+  document.getElementById('bulkDeleteBtn').addEventListener('click', () => {
+    openConfirm('নির্বাচিতদের মুছে ফেলবেন?', `${bn(selectedIds.size)} জন শিক্ষার্থী মুছে ফেলা হবে। এই কাজটি আর ফিরিয়ে নেওয়া যাবে না।`, () => {
+      students = students.filter(s => !selectedIds.has(s.id));
+      selectedIds.clear();
+      renderTable();
+      updateBulkBar();
+      showToast('নির্বাচিত শিক্ষার্থীদের মুছে ফেলা হয়েছে');
+    });
+  });
+
+  document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sohoj Shikkha Academy | সহজ শিক্ষা একাডেমি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14;
+    --bg-soft:#111219;
+    --surface:#1B1C26;
+    --surface-2:#20222E;
+    --border:#2B2D3C;
+    --text:#F1F1F6;
+    --muted:#9596AC;
+    --gold:#F5B83D;
+    --gold-dim:#5C471C;
+    --teal:#2FD9B5;
+    --teal-dim:#164A40;
+    --coral:#E8604C;
+    --coral-dim:#4A231D;
+    --radius:16px;
+    --radius-sm:10px;
+    --maxw:1200px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Hind Siliguri', 'Segoe UI', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Baloo Da 2','Hind Siliguri',sans-serif;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .muted{color:var(--muted);}
+  section{position:relative;}
+
+  ::selection{background:var(--gold); color:#1a1300;}
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Notebook margin rule — signature texture ---------- */
+  .margin-rule{
+    position:fixed;
+    top:0; bottom:0;
+    left:48px;
+    width:1px;
+    background:linear-gradient(var(--coral), var(--coral) 70%, transparent);
+    opacity:0.18;
+    z-index:1;
+    pointer-events:none;
+  }
+  @media (max-width:780px){ .margin-rule{ left:22px; } }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(13,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:var(--maxw); margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:1.25rem;
+  }
+  .logo-mark{
+    width:36px; height:36px; border-radius:9px;
+    background:linear-gradient(145deg, var(--gold), #c98d1e);
+    display:flex; align-items:center; justify-content:center;
+    color:#1a1300; font-weight:800; font-size:1.05rem;
+    flex-shrink:0;
+  }
+  .logo .sub{color:var(--muted); font-size:0.72rem; font-family:'Hind Siliguri'; font-weight:500; display:block; margin-top:-2px;}
+
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{
+    font-size:0.96rem; color:var(--muted); font-weight:500;
+    transition:color .2s ease;
+    position:relative;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0;
+    background:var(--gold); transition:width .25s ease;
+  }
+  nav.links a:hover{color:var(--text);}
+  nav.links a:hover::after{width:100%;}
+
+  .header-cta{display:flex; align-items:center; gap:14px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:11px 22px; border-radius:999px;
+    font-weight:600; font-size:0.95rem; cursor:pointer;
+    border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--gold); color:#1a1300;
+    box-shadow:0 0 0 0 rgba(245,184,61,0.5);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px -8px rgba(245,184,61,0.6);}
+  .btn-ghost{
+    background:transparent; color:var(--text); border-color:var(--border);
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+  .btn-sm{padding:8px 16px; font-size:0.85rem;}
+
+  .menu-toggle{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;
+  }
+  .menu-toggle span{width:22px; height:2px; background:var(--text); border-radius:2px;}
+
+  .search-toggle-btn{
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text); width:38px; height:38px;
+    border-radius:9px; cursor:pointer; font-size:0.95rem; display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s ease;
+  }
+  .search-toggle-btn:hover{border-color:var(--gold);}
+
+  .header-search-bar{
+    max-height:0; overflow:hidden; border-top:0px solid var(--border); background:var(--bg-soft);
+    transition:max-height .28s ease, border-color .28s ease;
+  }
+  .header-search-bar.open{max-height:90px; border-top:1px solid var(--border);}
+  .header-search-bar form{display:flex; align-items:center; gap:10px; padding:16px 0;}
+  .header-search-bar .hs-ic{color:var(--muted); font-size:1rem;}
+  .header-search-bar input{
+    flex:1; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 16px;
+    color:var(--text); font-family:'Hind Siliguri'; font-size:0.95rem;
+  }
+  .header-search-bar input:focus{outline:none; border-color:var(--gold);}
+  .header-search-bar button#headerSearchClose{
+    background:var(--surface); border:1px solid var(--border); color:var(--muted); width:38px; height:38px;
+    border-radius:9px; cursor:pointer; flex-shrink:0;
+  }
+
+  @media (max-width:900px){
+    nav.links{
+      position:fixed; top:70px; left:0; right:0; bottom:0;
+      background:var(--bg-soft); flex-direction:column; justify-content:flex-start;
+      padding:32px 24px; gap:26px; font-size:1.1rem;
+      transform:translateX(100%); transition:transform .3s ease; z-index:99;
+    }
+    nav.links.open{transform:translateX(0);}
+    .menu-toggle{display:flex;}
+    .header-cta .btn-ghost{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:90px 0 70px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--teal);
+    background:var(--teal-dim); border:1px solid rgba(47,217,181,0.3);
+    padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);}
+
+  .hero h1{
+    font-size:clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height:1.2;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.lead{
+    font-size:1.1rem; color:var(--muted); max-width:520px; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+
+  .stat-strip{
+    display:flex; gap:38px; flex-wrap:wrap;
+    border-top:1px solid var(--border); padding-top:26px;
+  }
+  .stat-strip .stat b{
+    font-family:'Baloo Da 2'; font-size:1.7rem; display:block; color:var(--text);
+  }
+  .stat-strip .stat span{font-size:0.85rem; color:var(--muted);}
+
+  /* OMR / answer-sheet signature illustration */
+  .omr-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    position:relative;
+    transform:rotate(2.5deg);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+  .omr-card::before{
+    content:'উত্তরপত্র · মডেল টেস্ট';
+    position:absolute; top:-13px; left:26px;
+    background:var(--coral); color:#2a0d08;
+    font-size:0.72rem; font-weight:700; font-family:'JetBrains Mono';
+    padding:4px 12px; border-radius:999px;
+  }
+  .omr-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:18px; padding-bottom:14px; border-bottom:1px dashed var(--border);
+  }
+  .omr-header .q-num{font-family:'JetBrains Mono'; color:var(--muted); font-size:0.82rem;}
+  .omr-row{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+  .omr-row .qlabel{font-family:'JetBrains Mono'; font-size:0.85rem; color:var(--muted); width:20px;}
+  .bubble-set{display:flex; gap:9px;}
+  .bubble{
+    width:22px; height:22px; border-radius:50%;
+    border:1.6px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:0.65rem; color:var(--muted);
+    transition:all .4s ease;
+  }
+  .bubble.filled{
+    background:var(--gold); border-color:var(--gold); color:#1a1300;
+    box-shadow:0 0 12px rgba(245,184,61,0.5);
+  }
+  .omr-footer{
+    margin-top:6px; display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--muted);
+  }
+  .omr-footer .score{color:var(--teal); font-weight:600;}
+
+  .float-badge{
+    position:absolute; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:12px; padding:10px 16px; font-size:0.8rem; display:flex; gap:8px; align-items:center;
+    box-shadow:0 20px 40px -20px rgba(0,0,0,0.8);
+  }
+  .float-badge.b1{ top:-24px; right:10px; }
+  .float-badge.b2{ bottom:-20px; left:-24px; }
+  .float-badge .ic{width:8px; height:8px; border-radius:50%; background:var(--teal);}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .omr-card{margin-top:40px; transform:rotate(0);}
+    .float-badge{display:none;}
+  }
+
+  /* ---------- Section heading pattern ---------- */
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+    margin-bottom:42px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(1.6rem, 3vw, 2.2rem);}
+  .section-tag{
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--gold);
+    text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; display:block;
+  }
+  .section-pad{padding:88px 0;}
+  .alt-bg{background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+
+  /* ---------- Feature grid ---------- */
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .feature-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px; transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    opacity:0; transform:translateY(24px);
+  }
+  .feature-card.visible{opacity:1; transform:translateY(0);}
+  .feature-card:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .fc-icon{
+    width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .feature-card h3{font-size:1.15rem; margin-bottom:10px;}
+  .feature-card p{color:var(--muted); font-size:0.94rem;}
+  .feature-card .cta-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:0.88rem; font-weight:600; color:var(--gold);
+  }
+
+  @media (max-width:900px){ .feature-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .feature-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Tabs (courses) ---------- */
+  .tabs{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
+  .tab-btn{
+    padding:9px 18px; border-radius:999px; border:1px solid var(--border);
+    background:transparent; color:var(--muted); font-family:'Hind Siliguri'; font-weight:600;
+    font-size:0.9rem; cursor:pointer; transition:all .2s ease;
+  }
+  .tab-btn.active{background:var(--gold); color:#1a1300; border-color:var(--gold);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:1000px){ .tab-panel.active{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .tab-panel.active{grid-template-columns:1fr;} }
+
+  .course-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+    overflow:hidden; display:flex; flex-direction:column; transition:border-color .2s ease, transform .2s ease;
+  }
+  .course-card:hover{border-color:var(--teal); transform:translateY(-4px);}
+  .course-thumb{
+    height:110px; display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo Da 2'; font-size:1.4rem; color:rgba(255,255,255,0.9); position:relative;
+  }
+  .course-thumb .tag{
+    position:absolute; top:10px; right:10px; font-family:'JetBrains Mono'; font-size:0.66rem;
+    padding:3px 9px; border-radius:999px; background:rgba(0,0,0,0.35);
+  }
+  .course-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .course-body h4{font-size:1rem;}
+  .course-meta{display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-top:auto; padding-top:10px;}
+  .price{color:var(--gold); font-weight:700; font-family:'JetBrains Mono'; font-size:0.85rem;}
+  .price.free{color:var(--teal);}
+
+  /* ---------- Video section ---------- */
+  .video-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  @media (max-width:1000px){ .video-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .video-grid{grid-template-columns:1fr;} }
+  .video-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;
+  }
+  .video-thumb{
+    height:130px; position:relative; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--surface-2), #14151d);
+  }
+  .play-btn{
+    width:44px; height:44px; border-radius:50%; background:rgba(245,184,61,0.15);
+    border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    transition:transform .2s ease;
+  }
+  .video-card:hover .play-btn{transform:scale(1.1); background:var(--gold);}
+  .video-card:hover .play-btn svg{fill:#1a1300;}
+  .duration{position:absolute; bottom:8px; right:8px; font-family:'JetBrains Mono'; font-size:0.68rem; background:rgba(0,0,0,0.6); padding:2px 7px; border-radius:5px;}
+  .video-info{padding:14px 16px;}
+  .video-info h4{font-size:0.94rem; margin-bottom:4px;}
+  .video-info span{font-size:0.78rem; color:var(--muted);}
+
+  /* ---------- Exam / OMR feature section ---------- */
+  .exam-feature{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .exam-feature{grid-template-columns:1fr;} }
+  .exam-list li{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--border);
+  }
+  .exam-list li:last-child{border-bottom:none;}
+  .exam-list .num{
+    font-family:'JetBrains Mono'; color:var(--coral); font-weight:600; font-size:0.9rem; flex-shrink:0; padding-top:2px;
+  }
+  .exam-list h4{font-size:1.02rem; margin-bottom:4px;}
+  .exam-list p{color:var(--muted); font-size:0.9rem;}
+
+  .mock-panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;
+  }
+  .mock-panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+  .mock-panel-head h3{font-size:1.1rem;}
+  .timer{
+    font-family:'JetBrains Mono'; background:var(--coral-dim); color:var(--coral);
+    padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;
+  }
+  .progress-bar{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:22px;}
+  .progress-bar span{display:block; height:100%; width:64%; background:linear-gradient(90deg, var(--gold), var(--coral)); border-radius:99px;}
+  .subject-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .subject-chip{
+    background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:14px 10px; text-align:center;
+  }
+  .subject-chip b{display:block; font-family:'Baloo Da 2'; font-size:1.1rem; color:var(--teal);}
+  .subject-chip span{font-size:0.76rem; color:var(--muted);}
+  @media (max-width:500px){ .subject-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- Blog ---------- */
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:900px){ .blog-grid{grid-template-columns:1fr;} }
+  .blog-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;
+    display:flex; flex-direction:column; transition:transform .2s ease, border-color .2s ease;
+  }
+  .blog-card:hover{transform:translateY(-5px); border-color:var(--gold);}
+  .blog-cover{height:150px; background:linear-gradient(135deg, var(--gold-dim), #1a1a12); display:flex; align-items:flex-end; padding:14px;}
+  .blog-cat{font-family:'JetBrains Mono'; font-size:0.7rem; background:var(--gold); color:#1a1300; padding:3px 10px; border-radius:999px; font-weight:700;}
+  .blog-body{padding:20px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .blog-body h4{font-size:1.05rem; line-height:1.4;}
+  .blog-body p{color:var(--muted); font-size:0.9rem;}
+  .blog-meta{margin-top:auto; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted); display:flex; justify-content:space-between;}
+
+  /* ---------- Resources ---------- */
+  .resource-strip{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:18px;
+  }
+  @media (max-width:900px){ .resource-strip{grid-template-columns:repeat(2,1fr);} }
+  .resource-item{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:22px 18px; text-align:center; transition:border-color .2s ease, transform .2s ease;
+  }
+  .resource-item:hover{border-color:var(--teal); transform:translateY(-4px);}
+  .resource-item .r-ic{font-size:1.6rem; margin-bottom:10px;}
+  .resource-item h4{font-size:0.92rem; margin-bottom:4px;}
+  .resource-item span{font-size:0.76rem; color:var(--muted);}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--border); border-radius:24px;
+    padding:56px 48px; display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::after{
+    content:''; position:absolute; width:280px; height:280px; border-radius:50%;
+    background:radial-gradient(circle, rgba(245,184,61,0.18), transparent 70%);
+    top:-100px; right:-80px;
+  }
+  .cta-banner h3{font-size:1.6rem; margin-bottom:8px; max-width:480px;}
+  .cta-banner p{color:var(--muted); max-width:460px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--bg-soft); border-top:1px solid var(--border); padding:64px 0 28px;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr; gap:32px; margin-bottom:48px;
+  }
+  @media (max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h5{font-size:0.92rem; margin-bottom:16px; color:var(--text);}
+  .footer-grid li{margin-bottom:10px;}
+  .footer-grid a{color:var(--muted); font-size:0.9rem; transition:color .2s ease;}
+  .footer-grid a:hover{color:var(--gold);}
+  .footer-about p{color:var(--muted); font-size:0.9rem; margin:14px 0 18px; max-width:280px;}
+  .social-row{display:flex; gap:10px;}
+  .social-row a{
+    width:36px; height:36px; border-radius:9px; background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-row a:hover{border-color:var(--gold);}
+  .newsletter{display:flex; gap:8px; margin-top:14px;}
+  .newsletter input{
+    flex:1; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 14px;
+    color:var(--text); font-family:'Hind Siliguri'; font-size:0.88rem;
+  }
+  .footer-bottom{
+    border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--muted);
+  }
+
+  /* reveal animation utility */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="margin-rule" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="logo">
+      <span class="logo-mark">সহ</span>
+      <span>
+        Sohoj Shikkha
+        <span class="sub">সহজ শিক্ষা একাডেমি</span>
+      </span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#courses">একাডেমিক কোর্স</a>
+      <a href="free-videos.html">ফ্রি ভিডিও</a>
+      <a href="#exam">পরীক্ষা</a>
+      <a href="#dev">ডেভেলপমেন্ট কোর্স</a>
+      <a href="resources.html">রিসোর্স</a>
+      <a href="#blog">ব্লগ</a>
+    </nav>
+    <div class="header-cta">
+      <button class="search-toggle-btn" id="searchToggleBtn" aria-label="সার্চ খুলুন">🔍</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">লগইন</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">ফ্রি শুরু করুন</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="header-search-bar" id="headerSearchBar">
+    <div class="container">
+      <form id="headerSearchForm">
+        <span class="hs-ic">🔍</span>
+        <input type="text" id="headerSearchInput" placeholder="কোর্স, ভিডিও, ব্লগ বা রিসোর্স খুঁজুন...">
+        <button type="button" id="headerSearchClose">✕</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ---------------- HERO ---------------- -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> ৫০,০০০+ শিক্ষার্থী একসাথে শিখছে</span>
+        <h1>পড়াশোনা হোক <span class="accent">সহজ</span>,<br>প্রস্তুতি হোক পাকা</h1>
+        <p class="lead">ক্লাস ৬ থেকে HSC, ভর্তি পরীক্ষা আর প্রোগ্রামিং — একাডেমিক কোর্স, ফ্রি ভিডিও লেকচার, নিয়মিত মডেল টেস্ট আর ডেভেলপমেন্ট কোর্স, সব একই জায়গায়।</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">কোর্স ব্রাউজ করুন</a>
+        <a href="exam-list.html" class="btn btn-ghost">ফ্রি মডেল টেস্ট দিন →</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b>৩২০+</b><span>একাডেমিক ও ডেভ কোর্স</span></div>
+          <div class="stat"><b>১২০০+</b><span>ফ্রি ভিডিও ক্লাস</span></div>
+          <div class="stat"><b>৪.৮/৫</b><span>শিক্ষার্থীদের রেটিং</span></div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="float-badge b1"><span class="ic"></span> লাইভ ক্লাস চলছে</div>
+        <div class="omr-card">
+          <div class="omr-header">
+            <span class="q-num">HSC মডেল টেস্ট · পদার্থবিজ্ঞান</span>
+            <span class="q-num" id="omrTimer">১৮:৪২</span>
+          </div>
+          <div class="omr-row"><span class="qlabel">০১</span>
+            <div class="bubble-set">
+              <div class="bubble">ক</div><div class="bubble filled">খ</div><div class="bubble">গ</div><div class="bubble">ঘ</div>
+            </div>
+          </div>
+          <div class="omr-row"><span class="qlabel">০২</span>
+            <div class="bubble-set">
+              <div class="bubble">ক</div><div class="bubble">খ</div><div class="bubble filled">গ</div><div class="bubble">ঘ</div>
+            </div>
+          </div>
+          <div class="omr-row"><span class="qlabel">০৩</span>
+            <div class="bubble-set">
+              <div class="bubble" id="animBubble1">ক</div><div class="bubble">খ</div><div class="bubble">গ</div><div class="bubble">ঘ</div>
+            </div>
+          </div>
+          <div class="omr-footer">
+            <span>উত্তর দেওয়া হয়েছে: ২৪/৩০</span>
+            <span class="score">স্কোর প্রিভিউ: ৮২%</span>
+          </div>
+        </div>
+        <div class="float-badge b2"><span class="ic" style="background:var(--gold)"></span> অটো রেজাল্ট</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FEATURES ---------------- -->
+  <section class="section-pad" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">যা যা পাচ্ছেন</span>
+          <h2>একটি একাউন্টে সম্পূর্ণ শেখার সমাধান</h2>
+        </div>
+        <p class="muted" style="max-width:360px;">একাডেমিক পড়াশোনা থেকে শুরু করে প্রোগ্রামিং ক্যারিয়ার — প্রতিটি ধাপে পাশে থাকছে সহজ শিক্ষা একাডেমি।</p>
+      </div>
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--gold-dim);">📘</div>
+          <h3>একাডেমিক কোর্স</h3>
+          <p>ক্লাস ৬–১২, SSC ও HSC কারিকুলাম অনুযায়ী অধ্যায়ভিত্তিক ভিডিও, নোট আর অনুশীলনী।</p>
+          <a href="#courses" class="cta-link">কোর্স দেখুন →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--teal-dim);">🎬</div>
+          <h3>ফ্রি ভিডিও</h3>
+          <p>প্রতিদিন নতুন ফ্রি ক্লাস — কোনো সাবস্ক্রিপশন ছাড়াই যে কেউ দেখতে ও শিখতে পারবে।</p>
+          <a href="free-videos.html" class="cta-link" style="color:var(--teal)">ভিডিও দেখুন →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--coral-dim);">📝</div>
+          <h3>পরীক্ষা ও মডেল টেস্ট</h3>
+          <p>সাপ্তাহিক মডেল টেস্ট, OMR স্টাইল উত্তরপত্র আর সাথে সাথে রেজাল্ট বিশ্লেষণ।</p>
+          <a href="#exam" class="cta-link" style="color:var(--coral)">পরীক্ষা দিন →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--teal-dim);">💻</div>
+          <h3>ডেভেলপমেন্ট কোর্স</h3>
+          <p>ওয়েব ডেভেলপমেন্ট, পাইথন, অ্যাপ ডেভেলপমেন্ট — প্রজেক্ট বেসড প্রোগ্রামিং কোর্স।</p>
+          <a href="#dev" class="cta-link" style="color:var(--teal)">কোর্স দেখুন →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--gold-dim);">📂</div>
+          <h3>রিসোর্স</h3>
+          <p>প্রশ্নব্যাংক, বই সামারি, সিট প্ল্যান, রুটিন ও ক্যারিয়ার গাইড — ডাউনলোডযোগ্য ফরম্যাটে।</p>
+          <a href="resources.html" class="cta-link">রিসোর্স নিন →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon" style="background:var(--coral-dim);">✍️</div>
+          <h3>ব্লগ</h3>
+          <p>পড়াশোনার টিপস, ক্যারিয়ার গাইডলাইন আর সফল শিক্ষার্থীদের গল্প নিয়মিত ব্লগে।</p>
+          <a href="#blog" class="cta-link" style="color:var(--coral)">ব্লগ পড়ুন →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- COURSES (tabs) ---------------- -->
+  <section class="section-pad alt-bg" id="courses">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">একাডেমিক কোর্স</span>
+          <h2>শ্রেণি ও বিষয় অনুযায়ী কোর্স বেছে নিন</h2>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="ssc">SSC (৯–১০)</button>
+        <button class="tab-btn" data-tab="hsc">HSC (১১–১২)</button>
+        <button class="tab-btn" data-tab="admission">ভর্তি প্রস্তুতি</button>
+        <button class="tab-btn" data-tab="junior">ক্লাস ৬–৮</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="ssc">
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12);">পদার্থ<div class="tag">SSC</div></div>
+          <div class="course-body"><h4>পদার্থবিজ্ঞান সম্পূর্ণ কোর্স</h4><p class="muted" style="font-size:0.85rem">৪২টি ভিডিও · নোট সহ</p>
+            <div class="course-meta"><span>৫,২০০ শিক্ষার্থী</span><span class="price">৳৯৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#123028,#12141a);">রসায়ন<div class="tag">SSC</div></div>
+          <div class="course-body"><h4>রসায়ন — অধ্যায়ভিত্তিক</h4><p class="muted" style="font-size:0.85rem">৩৮টি ভিডিও · সিট প্ল্যান</p>
+            <div class="course-meta"><span>৪,৭০০ শিক্ষার্থী</span><span class="price">৳৮৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#361c17,#181212);">গণিত<div class="tag">SSC</div></div>
+          <div class="course-body"><h4>উচ্চতর গণিত মাস্টারক্লাস</h4><p class="muted" style="font-size:0.85rem">৫০টি ভিডিও · অনুশীলনী</p>
+            <div class="course-meta"><span>৬,১০০ শিক্ষার্থী</span><span class="price">৳১,১৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1f2333,#12141a);">ইংরেজি<div class="tag">SSC</div></div>
+          <div class="course-body"><h4>ইংরেজি ১ম ও ২য় পত্র</h4><p class="muted" style="font-size:0.85rem">৩০টি ভিডিও · গ্রামার নোট</p>
+            <div class="course-meta"><span>৩,৯০০ শিক্ষার্থী</span><span class="price free">ফ্রি</span></div></div>
+        </a>
+      </div>
+
+      <div class="tab-panel" data-panel="hsc">
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12);">HSC পদার্থ<div class="tag">HSC</div></div>
+          <div class="course-body"><h4>পদার্থবিজ্ঞান ১ম পত্র</h4><p class="muted" style="font-size:0.85rem">৪৫টি ভিডিও · সূত্র বই</p>
+            <div class="course-meta"><span>৪,৩০০ শিক্ষার্থী</span><span class="price">৳১,৪৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#123028,#12141a);">HSC রসায়ন<div class="tag">HSC</div></div>
+          <div class="course-body"><h4>জৈব রসায়ন বিশেষ ব্যাচ</h4><p class="muted" style="font-size:0.85rem">৪০টি ভিডিও · প্রশ্নব্যাংক</p>
+            <div class="course-meta"><span>৩,৮০০ শিক্ষার্থী</span><span class="price">৳১,৩৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#361c17,#181212);">উচ্চতর গণিত<div class="tag">HSC</div></div>
+          <div class="course-body"><h4>ক্যালকুলাস ও জ্যামিতি</h4><p class="muted" style="font-size:0.85rem">৫৫টি ভিডিও · সমাধান শীট</p>
+            <div class="course-meta"><span>৫,০০০ শিক্ষার্থী</span><span class="price">৳১,৫৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1f2333,#12141a);">জীববিজ্ঞান<div class="tag">HSC</div></div>
+          <div class="course-body"><h4>জীববিজ্ঞান ২য় পত্র</h4><p class="muted" style="font-size:0.85rem">৩৬টি ভিডিও · ডায়াগ্রাম নোট</p>
+            <div class="course-meta"><span>৩,২০০ শিক্ষার্থী</span><span class="price">৳১,২৯৯</span></div></div>
+        </a>
+      </div>
+
+      <div class="tab-panel" data-panel="admission">
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12);">ভর্তি<div class="tag">ADMISSION</div></div>
+          <div class="course-body"><h4>বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</h4><p class="muted" style="font-size:0.85rem">৬০টি ভিডিও · সাপ্তাহিক টেস্ট</p>
+            <div class="course-meta"><span>৭,৫০০ শিক্ষার্থী</span><span class="price">৳১,৯৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#123028,#12141a);">মেডিকেল<div class="tag">ADMISSION</div></div>
+          <div class="course-body"><h4>মেডিকেল ভর্তি ব্যাচ</h4><p class="muted" style="font-size:0.85rem">৭০টি ভিডিও · মডেল টেস্ট সহ</p>
+            <div class="course-meta"><span>৪,৯০০ শিক্ষার্থী</span><span class="price">৳২,৪৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#361c17,#181212);">ইঞ্জিনিয়ারিং<div class="tag">ADMISSION</div></div>
+          <div class="course-body"><h4>বুয়েট/ইঞ্জিনিয়ারিং প্রস্তুতি</h4><p class="muted" style="font-size:0.85rem">৬৫টি ভিডিও · প্রশ্নব্যাংক</p>
+            <div class="course-meta"><span>৫,৬০০ শিক্ষার্থী</span><span class="price">৳২,২৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1f2333,#12141a);">IELTS<div class="tag">ADMISSION</div></div>
+          <div class="course-body"><h4>IELTS Foundation ব্যাচ</h4><p class="muted" style="font-size:0.85rem">৪০টি ভিডিও · মক টেস্ট</p>
+            <div class="course-meta"><span>২,৮০০ শিক্ষার্থী</span><span class="price">৳১,৭৯৯</span></div></div>
+        </a>
+      </div>
+
+      <div class="tab-panel" data-panel="junior">
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12);">গণিত<div class="tag">৬–৮</div></div>
+          <div class="course-body"><h4>ক্লাস ৭ — গণিত বেসিক</h4><p class="muted" style="font-size:0.85rem">২৮টি ভিডিও · ওয়ার্কশিট</p>
+            <div class="course-meta"><span>২,১০০ শিক্ষার্থী</span><span class="price free">ফ্রি</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#123028,#12141a);">বিজ্ঞান<div class="tag">৬–৮</div></div>
+          <div class="course-body"><h4>ক্লাস ৮ — বিজ্ঞান</h4><p class="muted" style="font-size:0.85rem">৩২টি ভিডিও · এক্সপেরিমেন্ট</p>
+            <div class="course-meta"><span>১,৯০০ শিক্ষার্থী</span><span class="price">৳৪৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#361c17,#181212);">বাংলা<div class="tag">৬–৮</div></div>
+          <div class="course-body"><h4>বাংলা ব্যাকরণ মাস্টারি</h4><p class="muted" style="font-size:0.85rem">২৪টি ভিডিও · নোট</p>
+            <div class="course-meta"><span>১,৬০০ শিক্ষার্থী</span><span class="price free">ফ্রি</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1f2333,#12141a);">ইংরেজি<div class="tag">৬–৮</div></div>
+          <div class="course-body"><h4>Spoken English Junior</h4><p class="muted" style="font-size:0.85rem">২০টি ভিডিও · প্র্যাকটিস</p>
+            <div class="course-meta"><span>২,৪০০ শিক্ষার্থী</span><span class="price">৳৩৯৯</span></div></div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ---------------- FREE VIDEOS ---------------- -->
+  <section class="section-pad" id="videos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" style="color:var(--teal)">ফ্রি ভিডিও</span>
+          <h2>বিনামূল্যে দেখুন, যতবার খুশি শিখুন</h2>
+        </div>
+        <a href="free-videos.html" class="btn btn-ghost btn-sm">সব ভিডিও দেখুন →</a>
+      </div>
+      <div class="video-grid">
+        <a href="video-player.html" class="video-card" style="text-decoration:none; color:inherit;">
+          <div class="video-thumb"><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg></div><span class="duration">১২:৪০</span></div>
+          <div class="video-info"><h4>ত্রিকোণমিতির বেসিক সূত্র</h4><span>গণিত · HSC</span></div>
+        </a>
+        <a href="video-player.html" class="video-card" style="text-decoration:none; color:inherit;">
+          <div class="video-thumb"><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg></div><span class="duration">০৮:১৫</span></div>
+          <div class="video-info"><h4>নিউটনের গতিসূত্র সহজে</h4><span>পদার্থবিজ্ঞান · SSC</span></div>
+        </a>
+        <a href="video-player.html" class="video-card" style="text-decoration:none; color:inherit;">
+          <div class="video-thumb"><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg></div><span class="duration">১৫:০২</span></div>
+          <div class="video-info"><h4>JavaScript Function পরিচিতি</h4><span>ডেভেলপমেন্ট</span></div>
+        </a>
+        <a href="video-player.html" class="video-card" style="text-decoration:none; color:inherit;">
+          <div class="video-thumb"><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg></div><span class="duration">০৯:৩৩</span></div>
+          <div class="video-info"><h4>প্যারাগ্রাফ লেখার নিয়ম</h4><span>ইংরেজি · SSC</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- EXAM / MODEL TEST ---------------- -->
+  <section class="section-pad alt-bg" id="exam">
+    <div class="container exam-feature">
+      <div>
+        <span class="section-tag" style="color:var(--coral)">পরীক্ষা ও মূল্যায়ন</span>
+        <h2 style="margin-bottom:24px;">নিজেকে যাচাই করুন প্রকৃত পরীক্ষার আদলে</h2>
+        <ul class="exam-list">
+          <li>
+            <span class="num">০১</span>
+            <div><h4>OMR স্টাইল উত্তরপত্র</h4><p>আসল বোর্ড পরীক্ষার মতো বাবল ফিলাপ করে অভ্যস্ত হোন — কোনো কনফিউশন থাকবে না পরীক্ষার হলে।</p></div>
+          </li>
+          <li>
+            <span class="num">০২</span>
+            <div><h4>তাৎক্ষণিক রেজাল্ট ও বিশ্লেষণ</h4><p>জমা দেওয়ার সাথে সাথেই স্কোর, ভুল উত্তর ও দুর্বল অধ্যায় চিহ্নিত হয়ে যাবে।</p></div>
+          </li>
+          <li>
+            <span class="num">০৩</span>
+            <div><h4>সাপ্তাহিক লিডারবোর্ড</h4><p>সারা দেশের শিক্ষার্থীদের সাথে নিজের অবস্থান দেখুন, প্রতিযোগিতায় থাকুন।</p></div>
+          </li>
+        </ul>
+        <a href="exam-list.html" class="btn btn-primary" style="margin-top:12px;">আজকের মডেল টেস্ট শুরু করুন</a>
+      </div>
+
+      <div class="mock-panel">
+        <div class="mock-panel-head">
+          <h3>SSC মডেল টেস্ট — বিজ্ঞান বিভাগ</h3>
+          <span class="timer">⏱ ১৮:৪২</span>
+        </div>
+        <div class="progress-bar"><span></span></div>
+        <div class="subject-grid">
+          <div class="subject-chip"><b>২৫/৩০</b><span>পদার্থবিজ্ঞান</span></div>
+          <div class="subject-chip"><b>২২/৩০</b><span>রসায়ন</span></div>
+          <div class="subject-chip"><b>২৮/৩০</b><span>গণিত</span></div>
+          <div class="subject-chip"><b>১৯/২৫</b><span>জীববিজ্ঞান</span></div>
+          <div class="subject-chip"><b>২১/২৫</b><span>ইংরেজি</span></div>
+          <div class="subject-chip"><b>০৪:১২</b><span>গড় সময়/প্রশ্ন</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- DEV COURSES ---------------- -->
+  <section class="section-pad" id="dev">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" style="color:var(--teal)">ডেভেলপমেন্ট কোর্স</span>
+          <h2>প্রোগ্রামিং শিখে গড়ুন ক্যারিয়ার</h2>
+        </div>
+        <a href="search-results.html?type=course" class="btn btn-ghost btn-sm">সব কোর্স →</a>
+      </div>
+      <div class="feature-grid" style="grid-template-columns:repeat(4,1fr);">
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb mono" style="background:linear-gradient(135deg,#123028,#12141a); font-family:'JetBrains Mono'; font-size:1.1rem;">&lt;/&gt;<div class="tag">WEB</div></div>
+          <div class="course-body"><h4>সম্পূর্ণ ওয়েব ডেভেলপমেন্ট</h4><p class="muted" style="font-size:0.85rem">HTML, CSS, JavaScript</p>
+            <div class="course-meta"><span>৮,৪০০ শিক্ষার্থী</span><span class="price">৳৩,৪৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb mono" style="background:linear-gradient(135deg,#1f2333,#12141a); font-family:'JetBrains Mono'; font-size:1.1rem;">py</div>
+          <div class="course-body"><h4>পাইথন প্রোগ্রামিং</h4><p class="muted" style="font-size:0.85rem">বেসিক টু অ্যাডভান্সড</p>
+            <div class="course-meta"><span>৬,৯০০ শিক্ষার্থী</span><span class="price">৳২,৯৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb mono" style="background:linear-gradient(135deg,#361c17,#181212); font-family:'JetBrains Mono'; font-size:1.1rem;">app</div>
+          <div class="course-body"><h4>Flutter অ্যাপ ডেভেলপমেন্ট</h4><p class="muted" style="font-size:0.85rem">অ্যান্ড্রয়েড ও iOS</p>
+            <div class="course-meta"><span>৩,৭০০ শিক্ষার্থী</span><span class="price">৳৩,৯৯৯</span></div></div>
+        </a>
+        <a href="course-details.html" class="course-card" style="text-decoration:none; color:inherit;">
+          <div class="course-thumb mono" style="background:linear-gradient(135deg,#3a2f0f,#1a1a12); font-family:'JetBrains Mono'; font-size:1.1rem;">git</div>
+          <div class="course-body"><h4>Git & GitHub ফান্ডামেন্টালস</h4><p class="muted" style="font-size:0.85rem">ভার্সন কন্ট্রোল বেসিক</p>
+            <div class="course-meta"><span>৪,১০০ শিক্ষার্থী</span><span class="price free">ফ্রি</span></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- RESOURCES ---------------- -->
+  <section class="section-pad alt-bg" id="resources">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">রিসোর্স</span>
+          <h2>পরীক্ষার আগে দরকারি সব ডাউনলোড</h2>
+        </div>
+        <a href="resources.html" class="btn btn-ghost btn-sm">সব রিসোর্স দেখুন →</a>
+      </div>
+      <div class="resource-strip">
+        <a href="resources.html?cat=qbank" class="resource-item" style="text-decoration:none; color:inherit;"><div class="r-ic">📄</div><h4>প্রশ্নব্যাংক</h4><span>বিগত বছরের প্রশ্ন</span></a>
+        <a href="resources.html?cat=routine" class="resource-item" style="text-decoration:none; color:inherit;"><div class="r-ic">📅</div><h4>রুটিন</h4><span>পরীক্ষার সময়সূচি</span></a>
+        <a href="resources.html?cat=seatplan" class="resource-item" style="text-decoration:none; color:inherit;"><div class="r-ic">🪑</div><h4>সিট প্ল্যান</h4><span>কেন্দ্রভিত্তিক তালিকা</span></a>
+        <a href="resources.html?cat=suggestion" class="resource-item" style="text-decoration:none; color:inherit;"><div class="r-ic">📖</div><h4>সাজেশন</h4><span>বিষয়ভিত্তিক সামারি</span></a>
+        <a href="resources.html?cat=career" class="resource-item" style="text-decoration:none; color:inherit;"><div class="r-ic">🎓</div><h4>ক্যারিয়ার গাইড</h4><span>বিষয় নির্বাচন সহায়তা</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- BLOG ---------------- -->
+  <section class="section-pad" id="blog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">ব্লগ</span>
+          <h2>পড়াশোনা ও ক্যারিয়ার নিয়ে সাম্প্রতিক লেখা</h2>
+        </div>
+        <a href="search-results.html?type=blog" class="btn btn-ghost btn-sm">সব ব্লগ →</a>
+      </div>
+      <div class="blog-grid">
+        <a href="blog-post.html?post=1" class="blog-card" style="text-decoration:none; color:inherit;">
+          <div class="blog-cover"><span class="blog-cat">পড়াশোনার টিপস</span></div>
+          <div class="blog-body">
+            <h4>পরীক্ষার আগে রিভিশন করার ৭টি কার্যকর উপায়</h4>
+            <p class="muted">শেষ মুহূর্তের প্রস্তুতিতে সময় বাঁচিয়ে বেশি মনে রাখার কৌশল।</p>
+            <div class="blog-meta"><span>০৩ জুলাই, ২০২৬</span><span>৬ মিনিট পড়া</span></div>
+          </div>
+        </a>
+        <a href="blog-post.html?post=2" class="blog-card" style="text-decoration:none; color:inherit;">
+          <div class="blog-cover" style="background:linear-gradient(135deg,var(--teal-dim),#0d1414);"><span class="blog-cat" style="background:var(--teal); color:#04231c;">ক্যারিয়ার</span></div>
+          <div class="blog-body">
+            <h4>স্কুল জীবনেই কেন প্রোগ্রামিং শেখা উচিত</h4>
+            <p class="muted">ভবিষ্যতের ক্যারিয়ারের জন্য কোডিং শেখা কীভাবে সুবিধা দেবে।</p>
+            <div class="blog-meta"><span>২৯ জুন, ২০২৬</span><span>৫ মিনিট পড়া</span></div>
+          </div>
+        </a>
+        <a href="blog-post.html?post=3" class="blog-card" style="text-decoration:none; color:inherit;">
+          <div class="blog-cover" style="background:linear-gradient(135deg,var(--coral-dim),#160c0a);"><span class="blog-cat" style="background:var(--coral); color:#2a0d08;">সফলতার গল্প</span></div>
+          <div class="blog-body">
+            <h4>GPA-5 পাওয়া শিক্ষার্থীর পড়াশোনার রুটিন</h4>
+            <p class="muted">দৈনিক সময় ভাগ করার বাস্তব উদাহরণ ও অভিজ্ঞতা।</p>
+            <div class="blog-meta"><span>২৪ জুন, ২০২৬</span><span>৪ মিনিট পড়া</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- CTA ---------------- -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>আজই যুক্ত হোন সহজ শিক্ষা একাডেমিতে</h3>
+          <p>প্রথম কোর্স এনরোল করুন সম্পূর্ণ ফ্রি — কোনো কার্ড লাগবে না।</p>
+        </div>
+        <a href="signup.html" class="btn btn-primary">ফ্রি অ্যাকাউন্ট খুলুন</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------------- FOOTER ---------------- -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo"><span class="logo-mark">সহ</span><span>Sohoj Shikkha<span class="sub">সহজ শিক্ষা একাডেমি</span></span></div>
+        <p>বাংলাদেশের শিক্ষার্থীদের জন্য একাডেমিক, ডেভেলপমেন্ট কোর্স, ফ্রি ভিডিও ও পরীক্ষা প্রস্তুতির নির্ভরযোগ্য প্ল্যাটফর্ম।</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div>
+        <h5>একাডেমিক</h5>
+        <ul>
+          <li><a href="index.html#courses">ক্লাস ৬–৮</a></li>
+          <li><a href="index.html#courses">SSC কোর্স</a></li>
+          <li><a href="index.html#courses">HSC কোর্স</a></li>
+          <li><a href="index.html#courses">ভর্তি প্রস্তুতি</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>ডেভেলপমেন্ট</h5>
+        <ul>
+          <li><a href="index.html#dev">ওয়েব ডেভেলপমেন্ট</a></li>
+          <li><a href="index.html#dev">পাইথন</a></li>
+          <li><a href="index.html#dev">অ্যাপ ডেভেলপমেন্ট</a></li>
+          <li><a href="index.html#dev">Git & GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>প্ল্যাটফর্ম</h5>
+        <ul>
+          <li><a href="free-videos.html">ফ্রি ভিডিও</a></li>
+          <li><a href="exam-list.html">মডেল টেস্ট</a></li>
+          <li><a href="resources.html">রিসোর্স</a></li>
+          <li><a href="index.html#blog">ব্লগ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>আপডেট পান</h5>
+        <p class="muted" style="font-size:0.88rem; margin-bottom:12px;">নতুন কোর্স ও ফ্রি ক্লাসের খবর ইমেইলে পান।</p>
+        <div class="newsletter">
+          <input type="email" id="newsletterEmail" placeholder="আপনার ইমেইল">
+          <button type="button" class="btn btn-primary btn-sm" id="newsletterBtn">সাবস্ক্রাইব</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ২০২৬ Sohoj Shikkha Academy — সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>গোপনীয়তা নীতি · ব্যবহারের শর্তাবলী</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Header search bar toggle
+  const searchToggleBtn = document.getElementById('searchToggleBtn');
+  const headerSearchBar = document.getElementById('headerSearchBar');
+  const headerSearchInput = document.getElementById('headerSearchInput');
+  searchToggleBtn.addEventListener('click', () => {
+    headerSearchBar.classList.toggle('open');
+    if(headerSearchBar.classList.contains('open')) setTimeout(() => headerSearchInput.focus(), 150);
+  });
+  document.getElementById('headerSearchClose').addEventListener('click', () => headerSearchBar.classList.remove('open'));
+  document.getElementById('headerSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = headerSearchInput.value.trim();
+    if(q) window.location.href = `search-results.html?q=${encodeURIComponent(q)}`;
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const revealTargets = document.querySelectorAll('.feature-card, .course-card, .video-card, .blog-card, .resource-item');
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => io.observe(el));
+
+  // Simple OMR bubble animation in hero
+  const bubbles = ['ক','খ','গ','ঘ'];
+  const animBubble = document.getElementById('animBubble1');
+  let idx = 0;
+  setInterval(() => {
+    const row = animBubble.parentElement;
+    row.querySelectorAll('.bubble').forEach(b => b.classList.remove('filled'));
+    row.children[idx].classList.add('filled');
+    idx = (idx + 1) % 4;
+  }, 1400);
+
+  // Countdown-style timer (visual only)
+  let seconds = 22 * 60 + 42;
+  const timerEl = document.getElementById('omrTimer');
+  setInterval(() => {
+    seconds = seconds > 0 ? seconds - 1 : 22 * 60 + 42;
+    const m = String(Math.floor(seconds/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    const bn = d => d.replace(/[0-9]/g, x => '০১২৩৪৫৬৭৮৯'[x]);
+    timerEl.textContent = bn(`${m}:${s}`);
+  }, 1000);
+
+  // Newsletter subscribe — lightweight inline feedback (no backend yet)
+  document.getElementById('newsletterBtn').addEventListener('click', () => {
+    const emailInput = document.getElementById('newsletterEmail');
+    const email = emailInput.value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!ok){
+      emailInput.style.borderColor = 'var(--coral)';
+      emailInput.placeholder = 'সঠিক ইমেইল ঠিকানা দিন';
+      return;
+    }
+    emailInput.style.borderColor = '';
+    emailInput.value = '';
+    emailInput.placeholder = 'ধন্যবাদ! সাবস্ক্রাইব হয়েছে ✓';
+  });
+</script>
+
+<style>
+  .support-fab-wrap{position:fixed; bottom:24px; right:24px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .support-fab{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(245,184,61,0.6);
+    position:relative; transition:transform .2s ease;
+  }
+  .support-fab:hover{transform:scale(1.06);}
+  .support-fab .fab-icon{font-size:1.5rem;}
+  .support-fab .fab-dot{
+    position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--coral);
+    border:2px solid var(--bg); animation:fabPulse 1.8s infinite;
+  }
+  .support-fab .fab-dot.hidden{display:none;}
+  @keyframes fabPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.25);}}
+
+  .support-panel{
+    width:300px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px;
+  }
+  .support-panel.open{display:flex; animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+
+  .support-panel-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .support-panel-head h4{font-family:'Baloo Da 2',sans-serif; font-size:1rem; margin-bottom:2px;}
+  .support-panel-head span{font-size:0.78rem; color:var(--muted);}
+  .support-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px;}
+  .support-close:hover{color:var(--text);}
+
+  .support-option{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface-2); text-decoration:none; color:var(--text); cursor:pointer; width:100%; text-align:left;
+    font-family:'Hind Siliguri', sans-serif; transition:border-color .2s ease, transform .15s ease;
+  }
+  .support-option:hover{transform:translateX(2px);}
+  .support-option.whatsapp:hover{border-color:#2FD9B5;}
+  .support-option.messenger:hover{border-color:#4a9eff;}
+  .support-option.livechat:hover{border-color:var(--gold);}
+  .support-ic{width:36px; height:36px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .support-option h5{font-size:0.9rem; margin-bottom:2px;}
+  .support-option span{font-size:0.76rem; color:var(--muted);}
+  .support-option .arrow{margin-left:auto; color:var(--muted); flex-shrink:0;}
+
+  .support-hours{font-size:0.76rem; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;}
+
+  /* Live chat window */
+  .livechat-window{
+    position:fixed; bottom:24px; right:24px; width:330px; max-width:calc(100vw - 32px); height:440px; max-height:70vh;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; z-index:520;
+    display:none; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.75);
+  }
+  .livechat-window.open{display:flex; animation:panelIn .25s ease;}
+  .livechat-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-soft); border-bottom:1px solid var(--border);}
+  .livechat-agent{display:flex; align-items:center; gap:10px;}
+  .agent-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; color:#1a1300; font-weight:700; font-size:0.85rem; flex-shrink:0;}
+  .livechat-agent h5{font-size:0.88rem;}
+  .livechat-agent span{font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:5px;}
+  .online-dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  #closeLiveChat{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem;}
+  #closeLiveChat:hover{color:var(--text);}
+
+  .livechat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:80%; padding:10px 13px; border-radius:12px; font-size:0.86rem; line-height:1.5;}
+  .chat-bubble.agent{background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:3px;}
+  .chat-bubble.user{background:var(--gold-dim); color:var(--text); align-self:flex-end; border-bottom-right-radius:3px;}
+  .typing-indicator{align-self:flex-start; display:flex; gap:4px; padding:12px 14px; background:var(--surface-2); border-radius:12px; border-bottom-left-radius:3px;}
+  .typing-indicator span{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:typingBounce 1.2s infinite;}
+  .typing-indicator span:nth-child(2){animation-delay:.2s;}
+  .typing-indicator span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-4px);}}
+
+  .livechat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .livechat-input-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hind Siliguri', sans-serif; font-size:0.86rem;
+  }
+  .livechat-input-row input:focus{outline:none; border-color:var(--gold);}
+  .livechat-input-row button{
+    width:38px; height:38px; border-radius:10px; background:var(--gold); border:none; color:#1a1300; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .support-panel{width:calc(100vw - 32px);}
+  }
+</style>
+
+<div class="support-fab-wrap" id="supportFabWrap">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-panel-head">
+      <div>
+        <h4>সাহায্য দরকার?</h4>
+        <span>সাধারণত কয়েক মিনিটেই উত্তর পাবেন</span>
+      </div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম%2C%20আমার%20একটি%20প্রশ্ন%20আছে" target="_blank" rel="noopener" class="support-option whatsapp">
+      <div class="support-ic">🟢</div>
+      <div><h5>WhatsApp-এ চ্যাট করুন</h5><span>সাধারণত ৫ মিনিটে রিপ্লাই</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://m.me/sohojshikkhaacademy" target="_blank" rel="noopener" class="support-option messenger">
+      <div class="support-ic">🔵</div>
+      <div><h5>Messenger-এ চ্যাট করুন</h5><span>ফেসবুক পেজে মেসেজ পাঠান</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <button type="button" class="support-option livechat" id="openLiveChat">
+      <div class="support-ic">💬</div>
+      <div><h5>সরাসরি লাইভ চ্যাট</h5><span>ওয়েবসাইটেই কথা বলুন</span></div>
+      <span class="arrow">→</span>
+    </button>
+    <div class="support-hours">🕐 সাপোর্ট সময়: প্রতিদিন সকাল ৯টা – রাত ১১টা</div>
+  </div>
+
+  <button type="button" class="support-fab" id="supportFab" aria-label="সাপোর্ট চ্যাট খুলুন">
+    <span class="fab-icon">💬</span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="livechat-window" id="livechatWindow">
+  <div class="livechat-head">
+    <div class="livechat-agent">
+      <div class="agent-avatar">স</div>
+      <div><h5>সাপোর্ট টিম</h5><span><span class="online-dot"></span> অনলাইন আছে</span></div>
+    </div>
+    <button id="closeLiveChat">✕</button>
+  </div>
+  <div class="livechat-body" id="livechatBody">
+    <div class="chat-bubble agent">আসসালামু আলাইকুম! সহজ শিক্ষা একাডেমিতে স্বাগতম। আপনাকে কীভাবে সাহায্য করতে পারি? 😊</div>
+  </div>
+  <div class="livechat-input-row">
+    <input type="text" id="livechatInput" placeholder="আপনার প্রশ্ন লিখুন...">
+    <button id="livechatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fab = document.getElementById('supportFab');
+  const panel = document.getElementById('supportPanel');
+  const closeBtn = document.getElementById('supportClose');
+  const fabDot = document.getElementById('fabDot');
+  const openLiveChatBtn = document.getElementById('openLiveChat');
+  const livechatWindow = document.getElementById('livechatWindow');
+  const closeLiveChatBtn = document.getElementById('closeLiveChat');
+  const livechatBody = document.getElementById('livechatBody');
+  const livechatInput = document.getElementById('livechatInput');
+  const livechatSend = document.getElementById('livechatSend');
+
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    fabDot.classList.add('hidden');
+    livechatWindow.classList.remove('open');
+  });
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  const canned = [
+    "ধন্যবাদ আপনার প্রশ্নের জন্য! আমাদের একজন সাপোর্ট প্রতিনিধি শীঘ্রই বিস্তারিত জানাবেন।",
+    "এই বিষয়ে আমাদের FAQ সেকশনে বিস্তারিত তথ্য আছে, তবে চাইলে আমি সরাসরি সাহায্য করতে পারি।",
+    "আপনার অ্যাকাউন্ট বা কোর্স সংক্রান্ত সমস্যার জন্য দয়া করে আপনার রেজিস্টার্ড ফোন নম্বরটি জানাবেন কি?",
+  ];
+  let cannedIndex = 0;
+
+  function addBubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + who;
+    div.textContent = text;
+    livechatBody.appendChild(div);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing-indicator';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    livechatBody.appendChild(t);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function sendMessage(){
+    const text = livechatInput.value.trim();
+    if(!text) return;
+    addBubble(text, 'user');
+    livechatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addBubble(canned[cannedIndex % canned.length], 'agent');
+      cannedIndex++;
+    }, 1300);
+  }
+
+  openLiveChatBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    livechatWindow.classList.add('open');
+  });
+  closeLiveChatBtn.addEventListener('click', () => livechatWindow.classList.remove('open'));
+  livechatSend.addEventListener('click', sendMessage);
+  livechatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
+})();
+</script>
+
+</body>
+</html>

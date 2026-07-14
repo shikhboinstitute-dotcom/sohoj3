@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লগইন | Sohoj Shikkha Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14; --bg-soft:#111219; --surface:#1B1C26; --surface-2:#20222E; --border:#2B2D3C;
+    --text:#F1F1F6; --muted:#9596AC; --gold:#F5B83D; --gold-dim:#5C471C;
+    --teal:#2FD9B5; --teal-dim:#164A40; --coral:#E8604C; --coral-dim:#4A231D;
+    --radius:16px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text); font-family:'Hind Siliguri', sans-serif;
+    min-height:100vh; display:flex; line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:'Baloo Da 2',sans-serif; font-weight:700;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#1a1300;}
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+
+  /* ---- Left illustration panel ---- */
+  .side-panel{
+    width:44%; background:linear-gradient(160deg, var(--bg-soft), #14151f 60%, #0d1622);
+    border-right:1px solid var(--border);
+    padding:56px; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .side-panel::before{
+    content:''; position:absolute; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(245,184,61,0.12), transparent 70%);
+    top:-120px; right:-120px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo Da 2'; font-weight:700; font-size:1.2rem; position:relative; z-index:1;}
+  .logo-mark{
+    width:36px; height:36px; border-radius:9px; background:linear-gradient(145deg, var(--gold), #c98d1e);
+    display:flex; align-items:center; justify-content:center; color:#1a1300; font-weight:800; flex-shrink:0;
+  }
+  .logo .sub{color:var(--muted); font-size:0.7rem; font-weight:500; display:block; margin-top:-2px;}
+
+  .side-quote{position:relative; z-index:1;}
+  .side-quote h2{font-size:1.7rem; line-height:1.4; margin-bottom:16px; max-width:400px;}
+  .side-quote p{color:var(--muted); max-width:360px;}
+
+  .omr-mini{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; margin-top:28px; max-width:340px; position:relative; z-index:1;
+  }
+  .omr-mini .row{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .omr-mini .row:last-child{margin-bottom:0;}
+  .bubble{
+    width:18px; height:18px; border-radius:50%; border:1.4px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono'; font-size:0.6rem; color:var(--muted);
+  }
+  .bubble.filled{background:var(--teal); border-color:var(--teal); color:#04231c;}
+  .omr-mini .label{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--muted);}
+
+  .stat-mini{display:flex; gap:26px; position:relative; z-index:1;}
+  .stat-mini div b{font-family:'Baloo Da 2'; font-size:1.3rem; display:block;}
+  .stat-mini div span{font-size:0.78rem; color:var(--muted);}
+
+  /* ---- Right form panel ---- */
+  .form-panel{
+    flex:1; display:flex; align-items:center; justify-content:center; padding:40px 24px;
+  }
+  .form-card{width:100%; max-width:400px;}
+  .form-card .top-link{font-size:0.88rem; color:var(--muted); margin-bottom:36px; display:inline-flex; gap:6px;}
+  .form-card .top-link:hover{color:var(--gold);}
+  .form-card h1{font-size:1.7rem; margin-bottom:8px;}
+  .form-card > p.muted{color:var(--muted); margin-bottom:30px; font-size:0.95rem;}
+  .muted{color:var(--muted);}
+
+  .method-tabs{display:flex; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:4px; margin-bottom:26px;}
+  .method-tabs button{
+    flex:1; border:none; background:transparent; color:var(--muted); font-family:'Hind Siliguri'; font-weight:600;
+    padding:10px; border-radius:9px; cursor:pointer; font-size:0.92rem; transition:all .2s ease;
+  }
+  .method-tabs button.active{background:var(--gold); color:#1a1300;}
+
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:0.87rem; margin-bottom:8px; color:var(--muted); font-weight:500;}
+  .input-wrap{position:relative;}
+  .field input{
+    width:100%; background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:13px 44px 13px 16px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.95rem;
+    transition:border-color .2s ease;
+  }
+  .field input:focus{border-color:var(--gold); outline:none;}
+  .field-icon{position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:0.9rem; cursor:pointer; background:none; border:none;}
+  .field-hint{font-size:0.8rem; color:var(--coral); margin-top:6px; display:none;}
+  .field.error input{border-color:var(--coral);}
+  .field.error .field-hint{display:block;}
+
+  .row-between{display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; font-size:0.87rem;}
+  .checkbox-row{display:flex; align-items:center; gap:8px; color:var(--muted);}
+  .checkbox-row input{accent-color:var(--gold); width:16px; height:16px;}
+  .forgot-link{color:var(--gold); font-weight:600;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:13px 22px; border-radius:10px; font-weight:700; font-size:0.98rem; cursor:pointer;
+    border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--gold); color:#1a1300;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 26px -10px rgba(245,184,61,0.6);}
+  .btn-primary:disabled{opacity:0.6; cursor:not-allowed; transform:none; box-shadow:none;}
+
+  .divider{display:flex; align-items:center; gap:14px; margin:26px 0; color:var(--muted); font-size:0.82rem;}
+  .divider::before, .divider::after{content:''; flex:1; height:1px; background:var(--border);}
+
+  .otp-note{
+    background:var(--teal-dim); border:1px solid rgba(47,217,181,0.3); color:var(--teal);
+    padding:12px 16px; border-radius:10px; font-size:0.85rem; margin-bottom:20px; display:none;
+  }
+  .otp-note.show{display:block;}
+
+  .bottom-note{text-align:center; margin-top:26px; font-size:0.9rem; color:var(--muted);}
+  .bottom-note a{color:var(--gold); font-weight:600;}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:var(--surface-2); border:1px solid var(--teal); color:var(--text);
+    padding:14px 22px; border-radius:12px; font-size:0.9rem; transition:all .3s ease; pointer-events:none;
+    display:flex; align-items:center; gap:10px; z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast .dot{width:8px; height:8px; border-radius:50%; background:var(--teal);}
+
+  @media (max-width:900px){
+    .side-panel{display:none;}
+    .form-panel{padding:40px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="side-panel">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">সহ</span>
+      <span>Sohoj Shikkha<span class="sub">সহজ শিক্ষা একাডেমি</span></span>
+    </a>
+
+    <div class="side-quote">
+      <h2>প্রতিদিনের একটু পড়াশোনা,<br>বড় সাফল্যের ভিত্তি।</h2>
+      <p>লগইন করে আপনার কোর্স, ভিডিও প্রোগ্রেস আর পরীক্ষার রেজাল্ট — সব এক জায়গায় দেখুন।</p>
+
+      <div class="omr-mini">
+        <div class="row"><span class="label">০১</span>
+          <div class="bubble">ক</div><div class="bubble filled">খ</div><div class="bubble">গ</div><div class="bubble">ঘ</div>
+        </div>
+        <div class="row"><span class="label">০২</span>
+          <div class="bubble">ক</div><div class="bubble">খ</div><div class="bubble filled">গ</div><div class="bubble">ঘ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-mini">
+      <div><b>৫০,০০০+</b><span>শিক্ষার্থী</span></div>
+      <div><b>৩২০+</b><span>কোর্স</span></div>
+      <div><b>৪.৮/৫</b><span>রেটিং</span></div>
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <div class="form-card">
+      <a href="index.html" class="top-link">← হোমে ফিরে যান</a>
+      <h1>আবার স্বাগতম 👋</h1>
+      <p class="muted">আপনার অ্যাকাউন্টে লগইন করুন এবং পড়া চালিয়ে যান।</p>
+
+      <div class="method-tabs">
+        <button type="button" class="active" data-method="phone">ফোন নম্বর</button>
+        <button type="button" data-method="email">ইমেইল</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="phoneField">
+          <label for="phone">ফোন নম্বর</label>
+          <div class="input-wrap">
+            <input type="tel" id="phone" placeholder="০১৭XXXXXXXX" inputmode="numeric">
+          </div>
+          <span class="field-hint">সঠিক বাংলাদেশি ফোন নম্বর দিন (১১ ডিজিট)</span>
+        </div>
+
+        <div class="field" id="emailField" style="display:none;">
+          <label for="email">ইমেইল ঠিকানা</label>
+          <div class="input-wrap">
+            <input type="email" id="email" placeholder="you@example.com">
+          </div>
+          <span class="field-hint">সঠিক ইমেইল ঠিকানা দিন</span>
+        </div>
+
+        <div class="field" id="passField">
+          <label for="password">পাসওয়ার্ড</label>
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="••••••••">
+            <button type="button" class="field-icon" id="togglePass">👁</button>
+          </div>
+          <span class="field-hint">পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে</span>
+        </div>
+
+        <div class="otp-note" id="otpNote">ফোন নম্বরে একটি OTP কোড পাঠানো হবে — এই ডেমোতে পাসওয়ার্ড ফিল্ডই OTP হিসেবে কাজ করবে।</div>
+
+        <div class="row-between">
+          <label class="checkbox-row"><input type="checkbox"> মনে রাখুন</label>
+          <a href="#" class="forgot-link">পাসওয়ার্ড ভুলে গেছেন?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn">লগইন করুন</button>
+      </form>
+
+      <div class="divider">অথবা</div>
+      <button type="button" class="btn" style="background:var(--surface); border-color:var(--border); color:var(--text);" onclick="showToast('গুগল লগইন — শুধুমাত্র ডেমো প্রিভিউ')">
+        Google দিয়ে চালিয়ে যান
+      </button>
+
+      <p class="bottom-note">নতুন এখানে? <a href="signup.html">অ্যাকাউন্ট তৈরি করুন</a></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span class="dot"></span><span id="toastText"></span></div>
+
+<script>
+  const methodBtns = document.querySelectorAll('.method-tabs button');
+  const phoneField = document.getElementById('phoneField');
+  const emailField = document.getElementById('emailField');
+  const otpNote = document.getElementById('otpNote');
+
+  methodBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      methodBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const isPhone = btn.dataset.method === 'phone';
+      phoneField.style.display = isPhone ? 'block' : 'none';
+      emailField.style.display = isPhone ? 'none' : 'block';
+      otpNote.classList.toggle('show', isPhone);
+    });
+  });
+
+  document.getElementById('togglePass').addEventListener('click', () => {
+    const pass = document.getElementById('password');
+    pass.type = pass.type === 'password' ? 'text' : 'password';
+  });
+
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let valid = true;
+    const isPhoneMode = document.querySelector('.method-tabs button.active').dataset.method === 'phone';
+
+    if(isPhoneMode){
+      const phone = document.getElementById('phone');
+      const ok = /^01[0-9]{9}$/.test(phone.value.trim());
+      phoneField.classList.toggle('error', !ok);
+      if(!ok) valid = false;
+    } else {
+      const email = document.getElementById('email');
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      emailField.classList.toggle('error', !ok);
+      if(!ok) valid = false;
+    }
+
+    const passField = document.getElementById('passField');
+    const pass = document.getElementById('password');
+    const passOk = pass.value.length >= 6;
+    passField.classList.toggle('error', !passOk);
+    if(!passOk) valid = false;
+
+    if(!valid) return;
+
+    if(isPhoneMode){
+      showToast('ফোন নম্বর দিয়ে লগইন এখনো Firebase Phone Auth (SMS/OTP) দিয়ে যুক্ত করা হয়নি — আপাতত "ইমেইল" ট্যাব থেকে লগইন করুন।');
+      return;
+    }
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.textContent = 'লগইন হচ্ছে...';
+
+    try {
+      if(!window.firebaseLogin) throw { code: 'app/not-configured' };
+      await window.firebaseLogin(document.getElementById('email').value.trim(), pass.value);
+      window.location.href = 'dashboard.html';
+    } catch(err){
+      btn.disabled = false;
+      btn.textContent = 'লগইন করুন';
+      showToast(firebaseErrorToBangla(err.code));
+    }
+  });
+
+  function firebaseErrorToBangla(code){
+    const map = {
+      'auth/invalid-credential': 'ইমেইল বা পাসওয়ার্ড সঠিক নয়',
+      'auth/user-not-found': 'এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি',
+      'auth/wrong-password': 'পাসওয়ার্ড সঠিক নয়',
+      'auth/invalid-email': 'সঠিক ইমেইল ঠিকানা দিন',
+      'auth/too-many-requests': 'অনেকবার ভুল চেষ্টা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন',
+      'auth/network-request-failed': 'ইন্টারনেট সংযোগ পরীক্ষা করুন',
+      'auth/operation-not-allowed': 'Firebase Console-এ Email/Password সাইন-ইন এখনো চালু করা হয়নি',
+      'app/not-configured': 'Firebase লোড হয়নি — ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা পেজ রিফ্রেশ করুন',
+    };
+    return map[code] || ('লগইন করা যায়নি: ' + (code || 'অজানা সমস্যা'));
+  }
+</script>
+
+<!-- ==================== Firebase (Authentication) ====================
+     Uses the "compat" SDK (classic <script> tags) instead of ES modules, so this
+     works even when the HTML file is opened directly by double-clicking it (file://).
+     Uses the same Firebase project as signup.html.
+-->
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyA3scR6hUgsOyYMf0WqUWuORVuiEMiNo8s",
+    authDomain: "sohoj-shikkh-academy.firebaseapp.com",
+    projectId: "sohoj-shikkh-academy",
+    storageBucket: "sohoj-shikkh-academy.firebasestorage.app",
+    messagingSenderId: "80944378263",
+    appId: "1:80944378263:web:93dd014a8ca8896c9914d2"
+  };
+
+  if(typeof firebase === 'undefined'){
+    console.error('Firebase SDK লোড হয়নি। ফাইলটা Claude চ্যাটের ভেতরের "প্রিভিউ"-তে না দেখে, ডাউনলোড করে সরাসরি ব্রাউজারে (বা হোস্ট করা লিংকে) খুলুন।');
+  } else {
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    window.firebaseLogin = async function(email, password){
+      const cred = await auth.signInWithEmailAndPassword(email, password);
+      return cred.user;
+    };
+  }
+</script>
+
+<style>
+  .support-fab-wrap{position:fixed; bottom:24px; right:24px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .support-fab{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(245,184,61,0.6);
+    position:relative; transition:transform .2s ease;
+  }
+  .support-fab:hover{transform:scale(1.06);}
+  .support-fab .fab-icon{font-size:1.5rem;}
+  .support-fab .fab-dot{
+    position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--coral);
+    border:2px solid var(--bg); animation:fabPulse 1.8s infinite;
+  }
+  .support-fab .fab-dot.hidden{display:none;}
+  @keyframes fabPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.25);}}
+
+  .support-panel{
+    width:300px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px;
+  }
+  .support-panel.open{display:flex; animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+
+  .support-panel-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .support-panel-head h4{font-family:'Baloo Da 2',sans-serif; font-size:1rem; margin-bottom:2px;}
+  .support-panel-head span{font-size:0.78rem; color:var(--muted);}
+  .support-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px;}
+  .support-close:hover{color:var(--text);}
+
+  .support-option{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface-2); text-decoration:none; color:var(--text); cursor:pointer; width:100%; text-align:left;
+    font-family:'Hind Siliguri', sans-serif; transition:border-color .2s ease, transform .15s ease;
+  }
+  .support-option:hover{transform:translateX(2px);}
+  .support-option.whatsapp:hover{border-color:#2FD9B5;}
+  .support-option.messenger:hover{border-color:#4a9eff;}
+  .support-option.livechat:hover{border-color:var(--gold);}
+  .support-ic{width:36px; height:36px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .support-option h5{font-size:0.9rem; margin-bottom:2px;}
+  .support-option span{font-size:0.76rem; color:var(--muted);}
+  .support-option .arrow{margin-left:auto; color:var(--muted); flex-shrink:0;}
+
+  .support-hours{font-size:0.76rem; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;}
+
+  /* Live chat window */
+  .livechat-window{
+    position:fixed; bottom:24px; right:24px; width:330px; max-width:calc(100vw - 32px); height:440px; max-height:70vh;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; z-index:520;
+    display:none; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.75);
+  }
+  .livechat-window.open{display:flex; animation:panelIn .25s ease;}
+  .livechat-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-soft); border-bottom:1px solid var(--border);}
+  .livechat-agent{display:flex; align-items:center; gap:10px;}
+  .agent-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; color:#1a1300; font-weight:700; font-size:0.85rem; flex-shrink:0;}
+  .livechat-agent h5{font-size:0.88rem;}
+  .livechat-agent span{font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:5px;}
+  .online-dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  #closeLiveChat{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem;}
+  #closeLiveChat:hover{color:var(--text);}
+
+  .livechat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:80%; padding:10px 13px; border-radius:12px; font-size:0.86rem; line-height:1.5;}
+  .chat-bubble.agent{background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:3px;}
+  .chat-bubble.user{background:var(--gold-dim); color:var(--text); align-self:flex-end; border-bottom-right-radius:3px;}
+  .typing-indicator{align-self:flex-start; display:flex; gap:4px; padding:12px 14px; background:var(--surface-2); border-radius:12px; border-bottom-left-radius:3px;}
+  .typing-indicator span{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:typingBounce 1.2s infinite;}
+  .typing-indicator span:nth-child(2){animation-delay:.2s;}
+  .typing-indicator span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-4px);}}
+
+  .livechat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .livechat-input-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hind Siliguri', sans-serif; font-size:0.86rem;
+  }
+  .livechat-input-row input:focus{outline:none; border-color:var(--gold);}
+  .livechat-input-row button{
+    width:38px; height:38px; border-radius:10px; background:var(--gold); border:none; color:#1a1300; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .support-panel{width:calc(100vw - 32px);}
+  }
+</style>
+
+<div class="support-fab-wrap" id="supportFabWrap">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-panel-head">
+      <div>
+        <h4>সাহায্য দরকার?</h4>
+        <span>সাধারণত কয়েক মিনিটেই উত্তর পাবেন</span>
+      </div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম%2C%20আমার%20একটি%20প্রশ্ন%20আছে" target="_blank" rel="noopener" class="support-option whatsapp">
+      <div class="support-ic">🟢</div>
+      <div><h5>WhatsApp-এ চ্যাট করুন</h5><span>সাধারণত ৫ মিনিটে রিপ্লাই</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://m.me/sohojshikkhaacademy" target="_blank" rel="noopener" class="support-option messenger">
+      <div class="support-ic">🔵</div>
+      <div><h5>Messenger-এ চ্যাট করুন</h5><span>ফেসবুক পেজে মেসেজ পাঠান</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <button type="button" class="support-option livechat" id="openLiveChat">
+      <div class="support-ic">💬</div>
+      <div><h5>সরাসরি লাইভ চ্যাট</h5><span>ওয়েবসাইটেই কথা বলুন</span></div>
+      <span class="arrow">→</span>
+    </button>
+    <div class="support-hours">🕐 সাপোর্ট সময়: প্রতিদিন সকাল ৯টা – রাত ১১টা</div>
+  </div>
+
+  <button type="button" class="support-fab" id="supportFab" aria-label="সাপোর্ট চ্যাট খুলুন">
+    <span class="fab-icon">💬</span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="livechat-window" id="livechatWindow">
+  <div class="livechat-head">
+    <div class="livechat-agent">
+      <div class="agent-avatar">স</div>
+      <div><h5>সাপোর্ট টিম</h5><span><span class="online-dot"></span> অনলাইন আছে</span></div>
+    </div>
+    <button id="closeLiveChat">✕</button>
+  </div>
+  <div class="livechat-body" id="livechatBody">
+    <div class="chat-bubble agent">আসসালামু আলাইকুম! সহজ শিক্ষা একাডেমিতে স্বাগতম। আপনাকে কীভাবে সাহায্য করতে পারি? 😊</div>
+  </div>
+  <div class="livechat-input-row">
+    <input type="text" id="livechatInput" placeholder="আপনার প্রশ্ন লিখুন...">
+    <button id="livechatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fab = document.getElementById('supportFab');
+  const panel = document.getElementById('supportPanel');
+  const closeBtn = document.getElementById('supportClose');
+  const fabDot = document.getElementById('fabDot');
+  const openLiveChatBtn = document.getElementById('openLiveChat');
+  const livechatWindow = document.getElementById('livechatWindow');
+  const closeLiveChatBtn = document.getElementById('closeLiveChat');
+  const livechatBody = document.getElementById('livechatBody');
+  const livechatInput = document.getElementById('livechatInput');
+  const livechatSend = document.getElementById('livechatSend');
+
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    fabDot.classList.add('hidden');
+    livechatWindow.classList.remove('open');
+  });
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  const canned = [
+    "ধন্যবাদ আপনার প্রশ্নের জন্য! আমাদের একজন সাপোর্ট প্রতিনিধি শীঘ্রই বিস্তারিত জানাবেন।",
+    "এই বিষয়ে আমাদের FAQ সেকশনে বিস্তারিত তথ্য আছে, তবে চাইলে আমি সরাসরি সাহায্য করতে পারি।",
+    "আপনার অ্যাকাউন্ট বা কোর্স সংক্রান্ত সমস্যার জন্য দয়া করে আপনার রেজিস্টার্ড ফোন নম্বরটি জানাবেন কি?",
+  ];
+  let cannedIndex = 0;
+
+  function addBubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + who;
+    div.textContent = text;
+    livechatBody.appendChild(div);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing-indicator';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    livechatBody.appendChild(t);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function sendMessage(){
+    const text = livechatInput.value.trim();
+    if(!text) return;
+    addBubble(text, 'user');
+    livechatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addBubble(canned[cannedIndex % canned.length], 'agent');
+      cannedIndex++;
+    }, 1300);
+  }
+
+  openLiveChatBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    livechatWindow.classList.add('open');
+  });
+  closeLiveChatBtn.addEventListener('click', () => livechatWindow.classList.remove('open'));
+  livechatSend.addEventListener('click', sendMessage);
+  livechatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
+})();
+</script>
+
+</body>
+</html>

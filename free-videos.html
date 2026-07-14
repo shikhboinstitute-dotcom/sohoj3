@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্রি ভিডিও | Sohoj Shikkha Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E14; --bg-soft:#111219; --surface:#1B1C26; --surface-2:#20222E; --border:#2B2D3C;
+    --text:#F1F1F6; --muted:#9596AC; --gold:#F5B83D; --gold-dim:#5C471C;
+    --teal:#2FD9B5; --teal-dim:#164A40; --coral:#E8604C; --coral-dim:#4A231D;
+    --radius:16px; --radius-sm:10px; --maxw:1200px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Hind Siliguri', sans-serif; line-height:1.65;}
+  h1,h2,h3,h4{font-family:'Baloo Da 2',sans-serif; font-weight:700;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#1a1300;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+  .muted{color:var(--muted);}
+  button{font-family:'Hind Siliguri';}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  header{position:sticky; top:0; z-index:100; background:rgba(13,14,20,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--maxw); margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo Da 2'; font-weight:700; font-size:1.1rem;}
+  .logo-mark{width:34px; height:34px; border-radius:9px; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; color:#1a1300; font-weight:800; flex-shrink:0; font-size:0.9rem;}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; border:1px solid transparent; transition:transform .18s ease;}
+  .btn-primary{background:var(--gold); color:#1a1300;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{background:var(--surface); border-color:var(--border); color:var(--text);}
+  .btn-sm{padding:8px 15px; font-size:0.82rem;}
+
+  .page-head{padding:36px 0 28px;}
+  .page-head span.tag{font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--teal); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; display:block;}
+  .page-head h1{font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:10px;}
+  .page-head p{color:var(--muted); max-width:640px;}
+
+  .stat-strip{display:flex; gap:30px; flex-wrap:wrap; margin-bottom:32px; padding:20px 26px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);}
+  .stat-strip .s b{font-family:'Baloo Da 2'; font-size:1.4rem; display:block; color:var(--teal);}
+  .stat-strip .s span{font-size:0.8rem; color:var(--muted);}
+
+  .cat-tabs{display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; overflow-x:auto;}
+  .cat-tab{
+    display:flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; border:1px solid var(--border);
+    background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer; transition:all .2s ease; white-space:nowrap;
+  }
+  .cat-tab .cnt{font-family:'JetBrains Mono'; font-size:0.72rem; background:var(--surface-2); padding:1px 7px; border-radius:999px;}
+  .cat-tab.active{background:var(--teal); color:#04231c; border-color:var(--teal);}
+  .cat-tab.active .cnt{background:rgba(0,0,0,0.15); color:#04231c;}
+
+  .toolbar{display:flex; justify-content:space-between; gap:14px; margin-bottom:24px; flex-wrap:wrap;}
+  .search-box{flex:1; max-width:320px; display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:10px 14px;}
+  .search-box input{background:none; border:none; outline:none; color:var(--text); font-family:'Hind Siliguri'; width:100%; font-size:0.88rem;}
+  .sort-select{background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:10px 14px; color:var(--text); font-family:'Hind Siliguri'; font-size:0.86rem;}
+
+  .video-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding-bottom:70px;}
+  @media (max-width:1100px){ .video-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:800px){ .video-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .video-grid{grid-template-columns:1fr;} }
+
+  .video-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; transition:transform .2s ease, border-color .2s ease;}
+  .video-card:hover{transform:translateY(-5px); border-color:var(--teal);}
+  .video-thumb{height:130px; position:relative; display:flex; align-items:center; justify-content:center;}
+  .play-btn{width:44px; height:44px; border-radius:50%; background:rgba(47,217,181,0.18); border:1.5px solid var(--teal); display:flex; align-items:center; justify-content:center; transition:transform .2s ease;}
+  .video-card:hover .play-btn{transform:scale(1.1); background:var(--teal);}
+  .video-card:hover .play-btn svg{fill:#04231c;}
+  .duration{position:absolute; bottom:8px; right:8px; font-family:'JetBrains Mono'; font-size:0.68rem; background:rgba(0,0,0,0.6); padding:2px 7px; border-radius:5px;}
+  .free-tag{position:absolute; top:8px; left:8px; font-family:'JetBrains Mono'; font-size:0.62rem; background:var(--teal); color:#04231c; font-weight:700; padding:2px 8px; border-radius:999px;}
+  .video-info{padding:14px 16px;}
+  .video-info h4{font-size:0.92rem; margin-bottom:6px; line-height:1.4;}
+  .video-meta-row{display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--muted);}
+  .subject-chip{font-family:'JetBrains Mono'; font-size:0.68rem; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--muted);}
+
+  .empty-state{grid-column:1 / -1; text-align:center; padding:60px 20px; color:var(--muted);}
+  .empty-state .e-ic{font-size:2.2rem; margin-bottom:12px;}
+
+  footer{border-top:1px solid var(--border); padding:26px 0; text-align:center; color:var(--muted); font-size:0.85rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><span class="logo-mark">সহ</span> Sohoj Shikkha</a>
+    <a href="dashboard.html" class="btn btn-primary btn-sm">ড্যাশবোর্ড</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <span class="tag">ফ্রি ভিডিও</span>
+    <h1>বিনামূল্যে দেখুন, যতবার খুশি শিখুন</h1>
+    <p>কোনো সাবস্ক্রিপশন ছাড়াই একাডেমিক ও ডেভেলপমেন্ট বিষয়ের ফ্রি ভিডিও লেকচার — সবার জন্য উন্মুক্ত।</p>
+  </div>
+
+  <div class="stat-strip">
+    <div class="s"><b id="totalVidStat">১২</b><span>মোট ফ্রি ভিডিও</span></div>
+    <div class="s"><b>৩৮+</b><span>ঘণ্টা কনটেন্ট</span></div>
+    <div class="s"><b>৭</b><span>বিষয়</span></div>
+    <div class="s"><b>প্রতিদিন</b><span>নতুন আপলোড</span></div>
+  </div>
+
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab active" data-cat="all">সব <span class="cnt" id="cnt-all">১২</span></button>
+    <button class="cat-tab" data-cat="physics">পদার্থবিজ্ঞান <span class="cnt" id="cnt-physics">৩</span></button>
+    <button class="cat-tab" data-cat="chemistry">রসায়ন <span class="cnt" id="cnt-chemistry">২</span></button>
+    <button class="cat-tab" data-cat="math">গণিত <span class="cnt" id="cnt-math">২</span></button>
+    <button class="cat-tab" data-cat="english">ইংরেজি <span class="cnt" id="cnt-english">২</span></button>
+    <button class="cat-tab" data-cat="dev">ডেভেলপমেন্ট <span class="cnt" id="cnt-dev">৩</span></button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">🔍<input type="text" id="searchInput" placeholder="ভিডিওর নাম দিয়ে খুঁজুন..."></div>
+    <select class="sort-select" id="sortSelect">
+      <option value="popular">জনপ্রিয়তা অনুযায়ী</option>
+      <option value="newest">নতুন আপলোড অনুযায়ী</option>
+      <option value="shortest">কম সময়ের ভিডিও আগে</option>
+    </select>
+  </div>
+
+  <div class="video-grid" id="videoGrid"></div>
+</main>
+
+<footer>© ২০২৬ Sohoj Shikkha Academy</footer>
+
+<script>
+  const bn = (n) => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+  const videos = [
+    { id:1, cat:"physics", title:"রাশি ও এককের পরিচিতি", subject:"পদার্থবিজ্ঞান · SSC", duration:"১২:৪০", durSec:760, views:5200, dateRank:9, thumb:"linear-gradient(135deg,#3a2f0f,#1a1a12)" },
+    { id:2, cat:"physics", title:"নিউটনের গতিসূত্র সহজে", subject:"পদার্থবিজ্ঞান · SSC", duration:"০৮:১৫", durSec:495, views:6100, dateRank:7, thumb:"linear-gradient(135deg,#3a2f0f,#1a1a12)" },
+    { id:3, cat:"physics", title:"অভিকর্ষজ ত্বরণ ব্যাখ্যা", subject:"পদার্থবিজ্ঞান · HSC", duration:"১১:৪৫", durSec:705, views:3400, dateRank:5, thumb:"linear-gradient(135deg,#3a2f0f,#1a1a12)" },
+
+    { id:4, cat:"chemistry", title:"জৈব যৌগের নামকরণ — বেসিক", subject:"রসায়ন · SSC", duration:"১৫:০৫", durSec:905, views:4700, dateRank:8, thumb:"linear-gradient(135deg,#123028,#12141a)" },
+    { id:5, cat:"chemistry", title:"পর্যায় সারণির পরিচিতি", subject:"রসায়ন · SSC", duration:"০৯:৩০", durSec:570, views:3900, dateRank:4, thumb:"linear-gradient(135deg,#123028,#12141a)" },
+
+    { id:6, cat:"math", title:"ত্রিকোণমিতির বেসিক সূত্র", subject:"গণিত · HSC", duration:"১২:৪০", durSec:760, views:5800, dateRank:10, thumb:"linear-gradient(135deg,#361c17,#181212)" },
+    { id:7, cat:"math", title:"দ্বিঘাত সমীকরণ সমাধান", subject:"গণিত · SSC", duration:"১০:২০", durSec:620, views:4100, dateRank:6, thumb:"linear-gradient(135deg,#361c17,#181212)" },
+
+    { id:8, cat:"english", title:"প্যারাগ্রাফ লেখার নিয়ম", subject:"ইংরেজি · SSC", duration:"০৯:৩৩", durSec:573, views:3200, dateRank:3, thumb:"linear-gradient(135deg,#1f2333,#12141a)" },
+    { id:9, cat:"english", title:"Tense — বেসিক থেকে অ্যাডভান্সড", subject:"ইংরেজি · SSC", duration:"১৪:১০", durSec:850, views:4500, dateRank:2, thumb:"linear-gradient(135deg,#1f2333,#12141a)" },
+
+    { id:10, cat:"dev", title:"JavaScript Function পরিচিতি", subject:"ওয়েব ডেভেলপমেন্ট", duration:"১৫:০২", durSec:902, views:8100, dateRank:12, thumb:"linear-gradient(135deg,#123028,#12141a)" },
+    { id:11, cat:"dev", title:"HTML বেসিক পরিচিতি", subject:"ওয়েব ডেভেলপমেন্ট", duration:"১৮:৩০", durSec:1110, views:7600, dateRank:11, thumb:"linear-gradient(135deg,#1f2333,#12141a)" },
+    { id:12, cat:"dev", title:"Git & GitHub ফান্ডামেন্টালস", subject:"প্রোগ্রামিং", duration:"১৯:৪৫", durSec:1185, views:4100, dateRank:1, thumb:"linear-gradient(135deg,#361c17,#181212)" },
+  ];
+
+  document.getElementById('totalVidStat').textContent = bn(videos.length);
+  ['physics','chemistry','math','english','dev'].forEach(cat => {
+    document.getElementById('cnt-' + cat).textContent = bn(videos.filter(v => v.cat === cat).length);
+  });
+
+  const videoGrid = document.getElementById('videoGrid');
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  let activeCat = 'all';
+
+  function renderGrid(){
+    const q = searchInput.value.trim().toLowerCase();
+    let filtered = videos.filter(v => {
+      const matchCat = activeCat === 'all' || v.cat === activeCat;
+      const matchQ = v.title.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    const sortMode = sortSelect.value;
+    if(sortMode === 'popular') filtered = filtered.slice().sort((a,b) => b.views - a.views);
+    else if(sortMode === 'newest') filtered = filtered.slice().sort((a,b) => b.dateRank - a.dateRank);
+    else if(sortMode === 'shortest') filtered = filtered.slice().sort((a,b) => a.durSec - b.durSec);
+
+    if(filtered.length === 0){
+      videoGrid.innerHTML = `<div class="empty-state"><div class="e-ic">🎬</div><p>এই বিষয়ে কোনো ফ্রি ভিডিও পাওয়া যায়নি।</p></div>`;
+      return;
+    }
+
+    videoGrid.innerHTML = filtered.map(v => `
+      <a href="video-player.html" class="video-card" style="text-decoration:none; color:inherit;">
+        <div class="video-thumb" style="background:${v.thumb};">
+          <span class="free-tag">ফ্রি</span>
+          <div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--teal)"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="duration">${v.duration}</span>
+        </div>
+        <div class="video-info">
+          <h4>${v.title}</h4>
+          <div class="video-meta-row">
+            <span class="subject-chip">${v.subject}</span>
+            <span>👁️ ${bn(v.views.toLocaleString('en-US'))}</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+  renderGrid();
+
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeCat = tab.dataset.cat;
+      renderGrid();
+    });
+  });
+  searchInput.addEventListener('input', renderGrid);
+  sortSelect.addEventListener('change', renderGrid);
+</script>
+
+<style>
+  .support-fab-wrap{position:fixed; bottom:24px; right:24px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .support-fab{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(245,184,61,0.6);
+    position:relative; transition:transform .2s ease;
+  }
+  .support-fab:hover{transform:scale(1.06);}
+  .support-fab .fab-icon{font-size:1.5rem;}
+  .support-fab .fab-dot{
+    position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--coral);
+    border:2px solid var(--bg); animation:fabPulse 1.8s infinite;
+  }
+  .support-fab .fab-dot.hidden{display:none;}
+  @keyframes fabPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.25);}}
+
+  .support-panel{
+    width:300px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.7); display:none; flex-direction:column; gap:10px;
+  }
+  .support-panel.open{display:flex; animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+
+  .support-panel-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .support-panel-head h4{font-family:'Baloo Da 2',sans-serif; font-size:1rem; margin-bottom:2px;}
+  .support-panel-head span{font-size:0.78rem; color:var(--muted);}
+  .support-close{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px;}
+  .support-close:hover{color:var(--text);}
+
+  .support-option{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface-2); text-decoration:none; color:var(--text); cursor:pointer; width:100%; text-align:left;
+    font-family:'Hind Siliguri', sans-serif; transition:border-color .2s ease, transform .15s ease;
+  }
+  .support-option:hover{transform:translateX(2px);}
+  .support-option.whatsapp:hover{border-color:#2FD9B5;}
+  .support-option.messenger:hover{border-color:#4a9eff;}
+  .support-option.livechat:hover{border-color:var(--gold);}
+  .support-ic{width:36px; height:36px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .support-option h5{font-size:0.9rem; margin-bottom:2px;}
+  .support-option span{font-size:0.76rem; color:var(--muted);}
+  .support-option .arrow{margin-left:auto; color:var(--muted); flex-shrink:0;}
+
+  .support-hours{font-size:0.76rem; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;}
+
+  /* Live chat window */
+  .livechat-window{
+    position:fixed; bottom:24px; right:24px; width:330px; max-width:calc(100vw - 32px); height:440px; max-height:70vh;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; z-index:520;
+    display:none; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,0.75);
+  }
+  .livechat-window.open{display:flex; animation:panelIn .25s ease;}
+  .livechat-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-soft); border-bottom:1px solid var(--border);}
+  .livechat-agent{display:flex; align-items:center; gap:10px;}
+  .agent-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(145deg, var(--gold), #c98d1e); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; color:#1a1300; font-weight:700; font-size:0.85rem; flex-shrink:0;}
+  .livechat-agent h5{font-size:0.88rem;}
+  .livechat-agent span{font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:5px;}
+  .online-dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  #closeLiveChat{background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem;}
+  #closeLiveChat:hover{color:var(--text);}
+
+  .livechat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:80%; padding:10px 13px; border-radius:12px; font-size:0.86rem; line-height:1.5;}
+  .chat-bubble.agent{background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:3px;}
+  .chat-bubble.user{background:var(--gold-dim); color:var(--text); align-self:flex-end; border-bottom-right-radius:3px;}
+  .typing-indicator{align-self:flex-start; display:flex; gap:4px; padding:12px 14px; background:var(--surface-2); border-radius:12px; border-bottom-left-radius:3px;}
+  .typing-indicator span{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:typingBounce 1.2s infinite;}
+  .typing-indicator span:nth-child(2){animation-delay:.2s;}
+  .typing-indicator span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-4px);}}
+
+  .livechat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .livechat-input-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hind Siliguri', sans-serif; font-size:0.86rem;
+  }
+  .livechat-input-row input:focus{outline:none; border-color:var(--gold);}
+  .livechat-input-row button{
+    width:38px; height:38px; border-radius:10px; background:var(--gold); border:none; color:#1a1300; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .support-panel{width:calc(100vw - 32px);}
+  }
+</style>
+
+<div class="support-fab-wrap" id="supportFabWrap">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-panel-head">
+      <div>
+        <h4>সাহায্য দরকার?</h4>
+        <span>সাধারণত কয়েক মিনিটেই উত্তর পাবেন</span>
+      </div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম%2C%20আমার%20একটি%20প্রশ্ন%20আছে" target="_blank" rel="noopener" class="support-option whatsapp">
+      <div class="support-ic">🟢</div>
+      <div><h5>WhatsApp-এ চ্যাট করুন</h5><span>সাধারণত ৫ মিনিটে রিপ্লাই</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://m.me/sohojshikkhaacademy" target="_blank" rel="noopener" class="support-option messenger">
+      <div class="support-ic">🔵</div>
+      <div><h5>Messenger-এ চ্যাট করুন</h5><span>ফেসবুক পেজে মেসেজ পাঠান</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <button type="button" class="support-option livechat" id="openLiveChat">
+      <div class="support-ic">💬</div>
+      <div><h5>সরাসরি লাইভ চ্যাট</h5><span>ওয়েবসাইটেই কথা বলুন</span></div>
+      <span class="arrow">→</span>
+    </button>
+    <div class="support-hours">🕐 সাপোর্ট সময়: প্রতিদিন সকাল ৯টা – রাত ১১টা</div>
+  </div>
+
+  <button type="button" class="support-fab" id="supportFab" aria-label="সাপোর্ট চ্যাট খুলুন">
+    <span class="fab-icon">💬</span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="livechat-window" id="livechatWindow">
+  <div class="livechat-head">
+    <div class="livechat-agent">
+      <div class="agent-avatar">স</div>
+      <div><h5>সাপোর্ট টিম</h5><span><span class="online-dot"></span> অনলাইন আছে</span></div>
+    </div>
+    <button id="closeLiveChat">✕</button>
+  </div>
+  <div class="livechat-body" id="livechatBody">
+    <div class="chat-bubble agent">আসসালামু আলাইকুম! সহজ শিক্ষা একাডেমিতে স্বাগতম। আপনাকে কীভাবে সাহায্য করতে পারি? 😊</div>
+  </div>
+  <div class="livechat-input-row">
+    <input type="text" id="livechatInput" placeholder="আপনার প্রশ্ন লিখুন...">
+    <button id="livechatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fab = document.getElementById('supportFab');
+  const panel = document.getElementById('supportPanel');
+  const closeBtn = document.getElementById('supportClose');
+  const fabDot = document.getElementById('fabDot');
+  const openLiveChatBtn = document.getElementById('openLiveChat');
+  const livechatWindow = document.getElementById('livechatWindow');
+  const closeLiveChatBtn = document.getElementById('closeLiveChat');
+  const livechatBody = document.getElementById('livechatBody');
+  const livechatInput = document.getElementById('livechatInput');
+  const livechatSend = document.getElementById('livechatSend');
+
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    fabDot.classList.add('hidden');
+    livechatWindow.classList.remove('open');
+  });
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  const canned = [
+    "ধন্যবাদ আপনার প্রশ্নের জন্য! আমাদের একজন সাপোর্ট প্রতিনিধি শীঘ্রই বিস্তারিত জানাবেন।",
+    "এই বিষয়ে আমাদের FAQ সেকশনে বিস্তারিত তথ্য আছে, তবে চাইলে আমি সরাসরি সাহায্য করতে পারি।",
+    "আপনার অ্যাকাউন্ট বা কোর্স সংক্রান্ত সমস্যার জন্য দয়া করে আপনার রেজিস্টার্ড ফোন নম্বরটি জানাবেন কি?",
+  ];
+  let cannedIndex = 0;
+
+  function addBubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + who;
+    div.textContent = text;
+    livechatBody.appendChild(div);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing-indicator';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    livechatBody.appendChild(t);
+    livechatBody.scrollTop = livechatBody.scrollHeight;
+  }
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function sendMessage(){
+    const text = livechatInput.value.trim();
+    if(!text) return;
+    addBubble(text, 'user');
+    livechatInput.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addBubble(canned[cannedIndex % canned.length], 'agent');
+      cannedIndex++;
+    }, 1300);
+  }
+
+  openLiveChatBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    livechatWindow.classList.add('open');
+  });
+  closeLiveChatBtn.addEventListener('click', () => livechatWindow.classList.remove('open'));
+  livechatSend.addEventListener('click', sendMessage);
+  livechatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
+})();
+</script>
+
+</body>
+</html>
